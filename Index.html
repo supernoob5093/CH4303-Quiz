@@ -1,0 +1,3299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CH4304 Revision Quiz</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #182032;
+      --muted: #5a657d;
+      --border: #dce2ee;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff4ff;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 14px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    sub, sup {
+      font-size: 0.75em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+
+    sup {
+      top: -0.45em;
+    }
+
+    sub {
+      bottom: -0.22em;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .mode-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+    }
+
+    .mode-toggle label {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-toggle small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.82rem;
+    }
+
+    .switch {
+      width: 48px;
+      height: 28px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+      min-height: 48px;
+      width: 100%;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e9eef7;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      min-height: 36px;
+      width: auto;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .btn-ghost.confirming {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid var(--wrong-border);
+    }
+
+    /* Quiz Top Bar */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-meta {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .score-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      margin: 0 0 20px;
+      font-size: clamp(1.08rem, 3vw, 1.24rem);
+      font-weight: 700;
+      line-height: 1.48;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-height: 52px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .option-text {
+      flex: 1;
+      padding-top: 2px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .feedback-banner {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .feedback-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid var(--correct-border);
+    }
+
+    .feedback-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .quiz-footer {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Results Screen */
+    .result-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: clamp(2.4rem, 8vw, 3.2rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .topic-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .topic-row strong {
+      white-space: nowrap;
+      color: var(--primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .review-item.is-wrong {
+      border-left: 4px solid var(--wrong-border);
+    }
+
+    .review-item.is-correct {
+      border-left: 4px solid var(--correct-border);
+    }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin: 0 0 8px;
+    }
+
+    .review-ans {
+      font-size: 0.88rem;
+      margin: 3px 0;
+    }
+
+    .review-ans.good {
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .review-ans.bad {
+      color: var(--wrong-text);
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 18px 15px;
+      }
+      .stats-grid {
+        gap: 8px;
+      }
+      .stat-num {
+        font-size: 1.15rem;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- START SCREEN -->
+    <section id="start-screen" class="card">
+      <span class="hero-badge">CH4304 Revision</span>
+      <h1>Quantum Chemistry, Stat Mech &amp; Band Theory Quiz</h1>
+      <p id="start-subtitle" class="subtitle">
+        Each quiz selects 50 random multiple-choice questions from the 225-question bank and reshuffles both question and option order every time you restart.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-num" id="bank-count">225</span>
+          <span class="stat-label">Questions in Bank</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="quiz-count">50</span>
+          <span class="stat-label">Per Quiz</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="topic-count">15</span>
+          <span class="stat-label">Topics Covered</span>
+        </div>
+      </div>
+
+      <div class="mode-toggle">
+        <label for="instant-feedback">
+          Instant Answer Feedback
+          <small>Correct answers auto-advance; wrong answers pause for review (off = exam mode)</small>
+        </label>
+        <input id="instant-feedback" class="switch" type="checkbox" checked />
+      </div>
+
+      <button id="start-btn" class="btn btn-primary" type="button">
+        Start 50-Question Quiz
+      </button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="card hidden" aria-live="polite">
+      <div class="quiz-topbar">
+        <span class="progress-meta" id="progress-text">Question 1 of 50</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="score-pill" id="live-score">Score: 0</span>
+          <button id="quit-btn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <span id="question-topic" class="topic-tag">Topic</span>
+      <h2 id="question-text" class="question-text"></h2>
+
+      <div id="options-list" class="options-list"></div>
+
+      <div id="feedback-banner" class="feedback-banner hidden"></div>
+
+      <div class="quiz-footer">
+        <button id="next-btn" class="btn btn-primary" type="button" disabled>
+          Next Question
+        </button>
+      </div>
+      <div class="kbd-hint">Desktop shortcuts: press 1–4 to choose an answer, Enter for next question.</div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-screen" class="card hidden">
+      <div class="result-header">
+        <span class="hero-badge">Quiz Complete</span>
+        <div id="final-score" class="score-big">0 / 50</div>
+        <p id="final-percent" class="subtitle" style="margin-bottom:0;"></p>
+      </div>
+
+      <div class="result-actions">
+        <button id="restart-btn" class="btn btn-primary" type="button">
+          Start New Quiz (50 Fresh Random Questions)
+        </button>
+        <button id="home-btn" class="btn btn-secondary" type="button">
+          Back to Start Screen
+        </button>
+      </div>
+
+      <h3 class="section-title">Performance by Topic</h3>
+      <div id="topic-breakdown" class="topic-breakdown"></div>
+
+      <h3 class="section-title">Question Review</h3>
+      <div class="filter-tabs">
+        <button id="tab-missed" class="tab-btn active" type="button">Missed Only</button>
+        <button id="tab-all" class="tab-btn" type="button">All 50 Questions</button>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_LENGTH = 50;
+
+    const QUESTION_BANK = [
+      // --- 1. Quantum Mechanics & Atomic Units (1–8) ---
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "Which four mathematical properties must a physically acceptable wavefunction possess?",
+        options: [
+          "Finite, normalised, single-valued, and continuous",
+          "Infinite, orthogonal, multi-valued, and spatially periodic across all boundaries",
+          "Finite, purely real-valued, symmetric under exchange, and strictly time-independent",
+          "Normalised, linear, piecewise-constant across nodes, and everywhere positive"
+        ]
+      },
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "What do the wavefunction ψ and its square ψ<sup>2</sup> physically represent?",
+        options: [
+          "ψ holds all system information; ψ<sup>2</sup> gives electron position probability",
+          "ψ gives the electron's classical kinetic energy, while ψ<sup>2</sup> gives its local electrostatic potential energy",
+          "ψ traces the classical trajectory of the electron, while ψ<sup>2</sup> gives its instantaneous linear momentum",
+          "ψ represents the net molecular charge distribution, while ψ<sup>2</sup> gives the average internuclear distance"
+        ]
+      },
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "Why can the Schrödinger equation not be solved exactly for most molecules?",
+        options: [
+          "Many-electron systems lack exact analytical solutions and require approximations",
+          "Molecular nuclei move much faster than valence electrons, making the total Hamiltonian impossible to define",
+          "The Pauli exclusion principle prevents valid wavefunctions from existing in any multi-atom molecule",
+          "Standard quantum mechanics breaks down whenever more than two atomic orbitals overlap in three dimensions"
+        ]
+      },
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "Which constants are set to 1 in atomic units, and what are the units of length and energy?",
+        options: [
+          "|e|, 4πε<sub>0</sub>, m<sub>e</sub>, ħ; Bohr (0.529 Å) and Hartree (4.36 × 10<sup>-18</sup> J)",
+          "c, k<sub>B</sub>, m<sub>p</sub>, and h; Ångström (1.00 Å) for length and electronvolt (1.60 × 10<sup>-19</sup> J) for energy",
+          "|e|, ε<sub>0</sub>, m<sub>e</sub>, and h; picometre (0.01 Å) for length and Rydberg (2.18 × 10<sup>-18</sup> J) for energy",
+          "N<sub>A</sub>, R, m<sub>e</sub>, and ħ; Bohr (0.529 Å) for length and kilojoule per mole for total molecular energy"
+        ]
+      },
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "What is the exact ground-state energy of the hydrogen atom in atomic units?",
+        options: [
+          "-0.5 E<sub>h</sub>",
+          "-1.0 E<sub>h</sub> (one Hartree)",
+          "-13.6 E<sub>h</sub>",
+          "-0.25 E<sub>h</sub> (half a Rydberg)"
+        ]
+      },
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "Which four quantum numbers specify an electron, and what does the Pauli principle require?",
+        options: [
+          "n, l, m<sub>l</sub>, m<sub>s</sub>; exchanging two electrons reverses the wavefunction's sign",
+          "n, l, j, and s; electrons must pair spins inside degenerate orbitals before occupying higher shells",
+          "n, l, m<sub>l</sub>, and m<sub>s</sub>; two electrons may share all four quantum numbers if placed on separate nuclei",
+          "n, k, m<sub>l</sub>, and m<sub>s</sub>; the total molecular wavefunction must keep the same sign upon exchanging electrons"
+        ]
+      },
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "Why is the full H<sub>2</sub> electronic wavefunction impossible to solve exactly in closed form?",
+        options: [
+          "It depends on six coupled electron coordinates (r, θ, φ for each electron)",
+          "The two protons possess non-zero nuclear spin that prevents any spatial separation of variables",
+          "The H<sub>2</sub> molecule has no centre of inversion symmetry to simplify its molecular orbital integrals",
+          "Each electron requires a separate Hamiltonian operator that does not commute with the kinetic energy"
+        ]
+      },
+      {
+        topic: "Quantum Mechanics & Atomic Units",
+        q: "Which energy values are equivalent to 1 Hartree (1 E<sub>h</sub>)?",
+        options: [
+          "27.211 eV, 2625.5 kJ mol<sup>-1</sup>, or 627.5 kcal mol<sup>-1</sup>",
+          "13.606 eV, 1312.7 kJ mol<sup>-1</sup>, or 313.8 kcal mol<sup>-1</sup> (one Rydberg unit)",
+          "54.422 eV, 5251.0 kJ mol<sup>-1</sup>, or 1255.0 kcal mol<sup>-1</sup>",
+          "1.000 eV, 96.485 kJ mol<sup>-1</sup>, or 23.06 kcal mol<sup>-1</sup> (standard molar conversion)"
+        ]
+      },
+
+      // --- 2. Born-Oppenheimer & Hamiltonian (9–13) ---
+      {
+        topic: "Born-Oppenheimer & Hamiltonian",
+        q: "What is the central assumption of the Born-Oppenheimer approximation?",
+        options: [
+          "Nuclei are effectively fixed, allowing separation as Ψ(R, r) ≈ φ(R)ψ(r)",
+          "Electrons move far more slowly than heavy nuclei, so electronic kinetic energy can be dropped entirely",
+          "Core and valence electrons do not interact, splitting the total wavefunction into core and valence factors",
+          "Electron-electron repulsion is negligible compared with nuclear attraction, leaving a one-electron problem"
+        ]
+      },
+      {
+        topic: "Born-Oppenheimer & Hamiltonian",
+        q: "In a Born-Oppenheimer Hartree-Fock calculation, how are the Hamiltonian terms treated?",
+        options: [
+          "T<sub>N</sub> ignored; V<sub>NN</sub> constant; T<sub>e</sub> and V<sub>Ne</sub> exact; V<sub>ee</sub> approximated",
+          "V<sub>NN</sub> ignored; T<sub>N</sub> held constant; V<sub>ee</sub> treated exactly; electronic kinetic energy T<sub>e</sub> approximated",
+          "T<sub>e</sub> ignored; V<sub>Ne</sub> held constant; T<sub>N</sub> treated exactly; nucleus-nucleus repulsion V<sub>NN</sub> approximated",
+          "T<sub>N</sub> approximated by a mean field; V<sub>ee</sub> ignored; all remaining electrostatic terms evaluated exactly"
+        ]
+      },
+      {
+        topic: "Born-Oppenheimer & Hamiltonian",
+        q: "What does a potential energy surface (PES) plot, and what do its minima and curvature yield?",
+        options: [
+          "Energy vs geometry; minima give equilibrium structures, curvature gives frequencies and ZPE",
+          "Electron density vs nuclear charge; minima give atomic radii, and curvature gives dipole moments",
+          "Total energy vs basis set size; minima give the HF limit, and curvature gives correlation energy",
+          "Energy vs temperature; minima give transition states, and curvature gives partition functions and entropy"
+        ]
+      },
+      {
+        topic: "Born-Oppenheimer & Hamiltonian",
+        q: "What type of stationary point does a standard geometry optimisation normally locate?",
+        options: [
+          "The nearest local minimum from the starting guess",
+          "The true global minimum, guaranteed by the variational principle for any trial coordinates",
+          "The nearest first-order saddle point where the energy gradient first drops to zero",
+          "The global minimum across all conformers whenever a split-valence basis set is selected"
+        ]
+      },
+      {
+        topic: "Born-Oppenheimer & Hamiltonian",
+        q: "How is the total internal energy U defined at a fixed geometry in the Born-Oppenheimer approximation?",
+        options: [
+          "U = E<sub>el</sub> + V<sub>NN</sub>, adding the constant nuclear-nuclear repulsion",
+          "U = E<sub>el</sub> - V<sub>NN</sub>, because fixed nuclear repulsion subtracts from electronic binding",
+          "U = E<sub>el</sub> + T<sub>N</sub>, because nuclear kinetic energy enters as a constant baseline shift",
+          "U = E<sub>el</sub> alone, since stationary nuclei contribute zero electrostatic repulsion"
+        ]
+      },
+
+      // --- 3. Hartree-Fock Method (14–22) ---
+      {
+        topic: "Hartree-Fock Method",
+        q: "What is the central physical approximation of the Hartree-Fock method?",
+        options: [
+          "Each electron moves in the average field of nuclei and all other electrons",
+          "Every electron pair is solved directly using an explicit interelectronic distance coordinate r<sub>12</sub>",
+          "The many-electron wavefunction is replaced by the 3D electron density without constructing orbitals",
+          "Valence electrons are treated quantum mechanically while core electrons act as classical point charges"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "Why must the Hartree-Fock equations be solved iteratively?",
+        options: [
+          "The effective potential depends on the very orbitals being solved for",
+          "Nuclear coordinates shift on every cycle, forcing the potential energy surface to be rebuilt",
+          "The basis set automatically expands during each cycle until the Hartree-Fock limit is reached",
+          "The variation theorem only becomes valid after the exchange integral has been evaluated repeatedly"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "Which sequence outlines the self-consistent field (SCF) procedure in Hartree-Fock?",
+        options: [
+          "Guess orbitals → compute V<sub>eff</sub> → update orbitals → compare → repeat",
+          "Compute V<sub>eff</sub> → optimise nuclear coordinates → build basis functions → run CI excitations → find E",
+          "Solve exact two-electron integrals → freeze virtual orbitals → calculate V<sub>eff</sub> → minimise V<sub>NN</sub>",
+          "Guess total energy → adjust nuclear charges → evaluate exchange integrals → vary basis exponents"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "What does the variation theorem state for an approximate trial wavefunction?",
+        options: [
+          "Calculated energy is ≥ the exact energy, so lower energy means a better approximation",
+          "Calculated energy oscillates around the exact energy, so averaging several basis sets is most accurate",
+          "Calculated energy is always below the exact energy, so higher energies indicate better wavefunctions",
+          "Calculated energy is independent of the trial wavefunction once every orbital is normalised to unity"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "What do the Coulomb and exchange integrals represent in Hartree-Fock theory?",
+        options: [
+          "Coulomb: classical electron repulsion; exchange: quantum same-spin Pauli effect",
+          "Coulomb: nucleus-electron attraction; exchange: classical electrostatic repulsion between opposite spins",
+          "Coulomb: instantaneous dispersion attraction; exchange: nuclear-nuclear repulsion across covalent bonds",
+          "Coulomb: shared kinetic energy between bonded atoms; exchange: bonding-antibonding orbital attraction"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "How does the computational cost of a standard Hartree-Fock calculation scale with basis size N?",
+        options: [
+          "Roughly as N<sup>4</sup>",
+          "Linearly as N, so doubling the basis size doubles runtime",
+          "Quadratically as N<sup>2</sup>, because only pairwise interactions are evaluated",
+          "Factorially as N!, limiting calculations to small diatomics"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "Why is a Hartree-Fock wavefunction written as a Slater determinant rather than a simple product?",
+        options: [
+          "A determinant changes sign on electron exchange, obeying the Pauli principle",
+          "A simple orbital product cannot be normalised to unity, whereas a determinant integrates cleanly to zero",
+          "A simple product omits nuclear attraction, whereas a Slater determinant includes exact dynamic correlation",
+          "A simple product forces all electrons into one orbital, whereas a determinant separates core from valence"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "What physical energy does the raw total Hartree-Fock energy of a molecule correspond to?",
+        options: [
+          "Energy to strip all electrons and separate all nuclei and electrons to infinity",
+          "Standard enthalpy of formation of the molecule from its constituent elements at 298 K",
+          "Sum of the experimental bond dissociation energies of every covalent bond in the molecule",
+          "Zero-point vibrational energy added to the electronic HOMO–LUMO excitation energy"
+        ]
+      },
+      {
+        topic: "Hartree-Fock Method",
+        q: "Besides total energy, which properties can be extracted directly from a quantum chemical calculation?",
+        options: [
+          "Orbitals, electron density, dipole moments, partial charges, geometries, and force constants",
+          "Exact experimental boiling points, crystal melting temperatures, and bulk liquid viscosities",
+          "Only molecular orbital energies, because geometries and force constants require experimental spectra",
+          "Nuclear spin-spin coupling constants only, since charge densities are lost during SCF convergence"
+        ]
+      },
+
+      // --- 4. LCAO & Basis Sets (23–37) ---
+      {
+        topic: "LCAO & Basis Sets",
+        q: "How does the LCAO approach construct molecular orbitals?",
+        options: [
+          "As sums of atomic orbitals, φ<sub>i</sub> = Σ C<sub>ij</sub> χ<sub>j</sub>, varying C<sub>ij</sub> to minimise energy",
+          "By multiplying atomic orbitals together while fixing every expansion coefficient equal to unity",
+          "By keeping free-atom orbitals strictly unchanged and assigning each one to the nearest nucleus",
+          "As Fourier sums of free-electron plane waves whose amplitudes are fixed by nuclear masses"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "In a minimal basis LCAO treatment of H<sub>2</sub>, what are the bonding and antibonding MOs?",
+        options: [
+          "Bonding: C(1s<sub>a</sub> + 1s<sub>b</sub>); antibonding: C(1s<sub>a</sub> - 1s<sub>b</sub>)",
+          "Bonding (out-of-phase): C(1s<sub>a</sub> - 1s<sub>b</sub>); antibonding (in-phase): C(1s<sub>a</sub> + 1s<sub>b</sub>)",
+          "Bonding product: C(1s<sub>a</sub> × 1s<sub>b</sub>); antibonding quotient: C(1s<sub>a</sub> / 1s<sub>b</sub>)",
+          "Bonding: C(1s<sub>a</sub> + 2s<sub>b</sub>); antibonding: C(1s<sub>a</sub> - 2s<sub>b</sub>)"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "How many molecular orbitals are generated from M atomic basis functions?",
+        options: [
+          "M",
+          "M / 2 (one per electron pair)",
+          "2M (accounting for α and β spins)",
+          "M<sup>2</sup> (all pairwise combinations)"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "How do Slater-type orbitals (STOs) compare with Gaussian-type orbitals (GTOs)?",
+        options: [
+          "STOs (e<sup>-ζr</sup>) have accurate cusps but difficult integrals; GTOs compute easily but fit shape poorly alone",
+          "GTOs (e<sup>-ζr</sup>) reproduce the nuclear cusp accurately, whereas STOs decay as e<sup>-ζr<sup>2</sup></sup> and simplify integrals",
+          "STOs work only for s orbitals and fail for p or d shells, whereas single GTOs fit all orbitals accurately",
+          "GTOs are exact hydrogenic eigenfunctions, whereas STOs are empirical fits restricted to density functional theory"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "What does the basis set notation STO-3G mean?",
+        options: [
+          "Each Slater-type orbital is approximated by three linked Gaussians",
+          "Each atom receives three separate Slater orbitals plus one diffuse Gaussian shell",
+          "Valence orbitals are expanded in three Slater functions while core orbitals use single Gaussians",
+          "Three-electron correlation integrals are evaluated numerically on a three-point Gaussian grid"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "What is a minimal basis set, and how many functions does it give H and C?",
+        options: [
+          "One function per occupied free-atom AO: H = 1 (1s), C = 5 (1s, 2s, three 2p)",
+          "One function per valence electron only, giving H = 1 function and C = 4 functions",
+          "Two functions per occupied free-atom orbital, giving H = 2 functions and C = 10 functions",
+          "One function per principal quantum shell, giving H = 1 function and C = 2 functions"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "In a minimal basis (such as STO-3G), how many functions do Na–Ar atoms have, and how many does N<sub>2</sub> have in total?",
+        options: [
+          "Na–Ar: 9 per atom; N<sub>2</sub>: 10 in total",
+          "Na–Ar: 5 per atom (matching Li–Ne); N<sub>2</sub>: 14 in total (one per electron)",
+          "Na–Ar: 18 per atom (including 3d); N<sub>2</sub>: 20 in total (double-ζ minimal)",
+          "Na–Ar: 7 per atom (valence shells only); N<sub>2</sub>: 8 in total"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "What are double-ζ and triple-ζ basis sets, and why are they used?",
+        options: [
+          "2× or 3× minimal functions, letting orbitals expand or contract with local environment",
+          "Basis sets that double or triple the nuclear charge in the Hamiltonian to speed up SCF cycles",
+          "Basis sets that automatically mix double and triple excited configurations into the SCF determinant",
+          "Basis sets that double or triple the number of explicit electrons while freezing inner core shells"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "What distinguishes a split-valence (double-ζ valence) basis set?",
+        options: [
+          "Extra functions go only on valence orbitals; core orbitals stay minimal",
+          "Core orbitals are split into multiple Gaussians while valence orbitals remain single minimal functions",
+          "Sigma and pi valence electrons are separated into independent self-consistent field calculations",
+          "Every doubly occupied spatial orbital is split into two distinct singly occupied spin-orbitals"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "What are polarisation functions (and what do P and PP signify)?",
+        options: [
+          "Higher angular-momentum functions (d on C, p on H) letting orbitals shift shape; P = +1 l, PP = +2 l",
+          "Very diffuse s functions with tiny exponents added exclusively to model core-electron ionisation energies",
+          "Spin-dependent projection functions added to remove spin contamination from open-shell radicals",
+          "Auxiliary functions placed strictly at bond midpoints to cancel nuclear-nuclear electrostatic repulsion"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "Using 6 Cartesian d functions on heavy atoms, how many basis functions does 6-31G(d) assign to H, C/N/O, and Cl?",
+        options: [
+          "H = 2, C/N/O = 15, Cl = 19",
+          "H = 1, C/N/O = 10, and Cl = 14 (counting split valence without d polarisation)",
+          "H = 5, C/N/O = 14, and Cl = 18 (adding p functions on H and 5 spherical d)",
+          "H = 2, C/N/O = 9, and Cl = 15 (treating core orbitals as split-valence pairs)"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "What is the Hartree-Fock limit?",
+        options: [
+          "Lowest energy HF can reach as the basis becomes complete, approached from above",
+          "Exact non-relativistic ground-state energy of a molecule including all dynamic electron correlation",
+          "Maximum number of Gaussian basis functions allowed before SCF equations fail to converge",
+          "Reference molecular energy obtained with a minimal STO-3G basis at the experimental geometry"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "Why does a molecule's HF energy decrease as the basis set is enlarged?",
+        options: [
+          "Greater variational flexibility lowers the energy, with diminishing returns",
+          "Larger basis sets screen electron-electron repulsion by spreading charge into extra virtual shells",
+          "Adding basis functions progressively recovers dynamic electron correlation and van der Waals forces",
+          "Enlarging the basis reduces the fixed nuclear-nuclear repulsion term in the molecular Hamiltonian"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "How can the Hartree-Fock limit be estimated from a sequence of improving basis sets?",
+        options: [
+          "Note how rapidly the energy drops shrink and extrapolate slightly below the largest basis",
+          "Take the arithmetic mean of the STO-3G energy and the largest basis-set energy",
+          "Subtract the CISD correlation energy from the minimal-basis RHF total energy",
+          "Extrapolate linearly upward from the smallest basis set until the gradient becomes zero"
+        ]
+      },
+      {
+        topic: "LCAO & Basis Sets",
+        q: "Which basis set is a widely used practical compromise between accuracy and speed?",
+        options: [
+          "6-31G(d)",
+          "Minimal STO-3G without polarisation",
+          "Complete infinite-ζ basis set",
+          "Core-only 1s/2s Gaussian basis"
+        ]
+      },
+
+      // --- 5. Hartree-Fock for Molecules (38–47) ---
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "In a closed-shell RHF calculation with N<sub>e</sub> electrons and M basis functions, how are occupied and virtual MOs counted?",
+        options: [
+          "Occupied = N<sub>e</sub> / 2; virtual = M - (N<sub>e</sub> / 2)",
+          "Occupied = N<sub>e</sub> (one per electron); virtual = M - N<sub>e</sub>",
+          "Occupied = M / 2; virtual = M / 2 (equal split regardless of N<sub>e</sub>)",
+          "Occupied = N<sub>e</sub> / 2; virtual = M + (N<sub>e</sub> / 2)"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "Singlet O<sub>2</sub> has 16 electrons and 30 basis functions in 6-31G(d). How many occupied and virtual orbitals does RHF give?",
+        options: [
+          "8 occupied and 22 virtual",
+          "16 occupied and 14 virtual (one orbital per electron)",
+          "15 occupied and 15 virtual (half of the basis set)",
+          "8 occupied and 30 virtual (all basis functions stay virtual)"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "What does Restricted Hartree-Fock (RHF) assume, and where is it unsuitable?",
+        options: [
+          "Every orbital holds two paired electrons; unsuitable for radicals, triplets, and many transition metals",
+          "Every electron occupies its own spatial orbital; unsuitable for closed-shell organic singlet molecules",
+          "Nuclei relax continuously during each SCF iteration; unsuitable for rigid linear diatomic species",
+          "All Gaussian primitives share identical exponents; unsuitable for polar heteronuclear molecules"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "Which Hartree-Fock methods suit closed-shell singlet O<sub>2</sub> versus ground-state triplet O<sub>2</sub>?",
+        options: [
+          "RHF for singlet O<sub>2</sub>; UHF or ROHF for triplet O<sub>2</sub>",
+          "UHF exclusively for closed-shell singlet O<sub>2</sub>; standard RHF for open-shell triplet O<sub>2</sub>",
+          "ROHF for singlet O<sub>2</sub> only; standard RHF for triplet O<sub>2</sub> with paired valence electrons",
+          "RHF works identically well for both singlet and triplet O<sub>2</sub> if polarisation functions are added"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "How do ROHF and UHF differ for open-shell molecules?",
+        options: [
+          "ROHF keeps paired shells identical leaving SOMOs; UHF gives α and β spins different spatial orbitals",
+          "UHF forces all paired electrons into identical spatial orbitals, whereas ROHF splits every electron's spatial orbital",
+          "ROHF incorporates double excitations for electron correlation, whereas UHF omits the quantum exchange integral",
+          "UHF is restricted strictly to linear diatomic radicals, whereas ROHF applies only to non-linear polyatomics"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "What do HOMO and LUMO stand for?",
+        options: [
+          "Highest Occupied and Lowest Unoccupied Molecular Orbitals",
+          "Highest Orthogonal and Lowest Unpaired Molecular Orbitals in open-shell species",
+          "Hybridised Occupied and Localised Unoccupied Molecular Orbitals of valence shells",
+          "Harmonic Oscillator and Linearised Unbound Molecular Orbitals"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "Which five steps are required to set up and run a standard quantum chemical calculation?",
+        options: [
+          "Specify molecule/charge/spin/symmetry, pick basis, pick method, supply guess orbitals, iterate SCF",
+          "Record experimental IR frequencies, choose a basis, compute partition functions, freeze virtuals, scan PES",
+          "Enter atomic masses only, scan all bond angles, reverse Born-Oppenheimer, and average over microstates",
+          "Select a basis set, compute exact correlation first, subtract nuclear repulsion, and fit point charges"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "Why must you use the same method and basis set when comparing calculated total energies?",
+        options: [
+          "Total energies are only meaningful relatively at the identical method and basis level",
+          "Different basis sets automatically report total energies in incompatible physical units (eV vs Hartrees)",
+          "Changing the basis set alters the total electron count in the Hamiltonian, breaking charge conservation",
+          "The variation theorem only applies when two compared molecules produce identical absolute total energies"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "Which of the following is a valid, chemically useful energy comparison at a fixed method and basis?",
+        options: [
+          "Singlet vs triplet states, reactants vs products, or conformers and isomers",
+          "Comparing the raw total HF energy of CH<sub>4</sub> directly against the raw total HF energy of H<sub>2</sub>O",
+          "Comparing an STO-3G reactant energy directly against a 6-31G(d) product energy",
+          "Comparing an RHF energy of one isomer directly against a DFT energy of another isomer"
+        ]
+      },
+      {
+        topic: "Hartree-Fock for Molecules",
+        q: "Why do all structural isomers have identical numbers of occupied and virtual orbitals in a given basis?",
+        options: [
+          "Same atoms mean identical electron count and identical basis function count",
+          "Structural isomers always belong to the same point group and share identical orbital energies",
+          "Virtual orbital count is fixed solely by molecular volume, which stays conserved across isomers",
+          "Hartree-Fock truncates extra virtual orbitals automatically so every isomer matches the lowest-energy one"
+        ]
+      },
+
+      // --- 6. Electron Correlation & CI (48–65) ---
+      {
+        topic: "Electron Correlation & CI",
+        q: "How is the electron correlation energy defined?",
+        options: [
+          "Exact energy minus HF-limit energy; negative, small in total, yet chemically important",
+          "STO-3G energy minus 6-31G(d) energy; positive and dominating the total molecular binding energy",
+          "Energy error introduced by neglecting nuclear kinetic energy within the Born-Oppenheimer approximation",
+          "Difference between the classical Coulomb repulsion integral and the constant nuclear repulsion term"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "What is static electron correlation?",
+        options: [
+          "Failure of a single configuration, such as RHF H<sub>2</sub> not reaching -1 E<sub>h</sub> at large R",
+          "Coupling between slow nuclear vibrations and electronic motion at elevated temperatures",
+          "Weak long-range London dispersion attraction acting solely between closed-shell noble gas atoms",
+          "Basis-set incompleteness error that disappears immediately once polarisation functions are included"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "What is dynamic electron correlation, and what interaction is missed without it?",
+        options: [
+          "Instantaneous electron avoidance missed by HF's average field, so dispersion forces are omitted",
+          "Mixing of nearly degenerate configurations at bond dissociation, without which covalent bonds fail",
+          "Electrostatic attraction between core electrons and nuclei, without which atomic radii are too large",
+          "Quantum exchange between same-spin electrons, without which the Pauli principle breaks down"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "How does the magnitude of the correlation energy of H<sub>2</sub> change as the bond stretches?",
+        options: [
+          "It grows larger because static correlation becomes major during bond breaking",
+          "It shrinks smoothly to zero as the two electrons separate onto distant hydrogen atoms",
+          "It stays strictly constant at every internuclear distance because the electron count is unchanged",
+          "It switches sign and becomes positive at large R as RHF drops below the exact energy"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "How does enlarging the basis set affect the magnitude of correlation energy recovered by CISD?",
+        options: [
+          "Increases it, since more virtual orbitals are available for excitations",
+          "Decreases it, because Hartree-Fock becomes exact as the basis set grows toward completeness",
+          "Leaves it unchanged, since CISD excitations involve only the occupied Hartree-Fock orbitals",
+          "Reduces it by forcing CISD to drop double excitations to keep computational cost manageable"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "What is the basic idea of Configuration Interaction (CI)?",
+        options: [
+          "Combining ground and excited configurations so orbitals adapt and bonds break properly",
+          "Replacing Gaussian basis functions with periodic plane waves inside a single Slater determinant",
+          "Averaging RHF and UHF total energies together to cancel open-shell spin contamination",
+          "Adding an empirical dispersion term directly onto the fixed nuclear-nuclear repulsion potential"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "What excitations are included in CIS, CISD, and full CI?",
+        options: [
+          "Singles; singles and doubles; all excitations (CISD = full CI for minimal-basis H<sub>2</sub>)",
+          "Spin-flips only; core excitations only; nuclear-electronic excitations across the whole molecule",
+          "Double excitations only; doubles plus triples; valence-only excitations extrapolated to infinite basis",
+          "Single-atom excitations; diatomic pair excitations; exact non-relativistic density functionals"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "In a minimal basis (σ and σ*), what are the three singlet electron configurations of H<sub>2</sub>?",
+        options: [
+          "σ<sup>2</sup>(σ*)<sup>0</sup>, σ<sup>1</sup>(σ*)<sup>1</sup>, and σ<sup>0</sup>(σ*)<sup>2</sup>",
+          "Ground σ<sup>2</sup>(σ*)<sup>0</sup>, triplet σ<sup>2</sup>(σ*)<sup>2</sup>, and ionised σ<sup>1</sup>(σ*)<sup>0</sup>",
+          "Ground 1s<sup>2</sup>2s<sup>0</sup>, single 1s<sup>1</sup>2p<sup>1</sup>, and double 2s<sup>0</sup>2p<sup>2</sup>",
+          "Ground σ<sup>1</sup>(σ*)<sup>1</sup>, bonding σ<sup>2</sup>(σ*)<sup>0</sup>, and core-excited σ<sup>0</sup>(σ*)<sup>1</sup>"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "Which CI configurations dominate H<sub>2</sub> near equilibrium versus at large internuclear separation?",
+        options: [
+          "Equilibrium: σ<sup>2</sup> dominates; large R: σ<sup>2</sup> and (σ*)<sup>2</sup> contribute almost equally",
+          "Equilibrium: σ<sup>1</sup>(σ*)<sup>1</sup> dominates; large R: σ<sup>2</sup> becomes the sole surviving configuration",
+          "Equilibrium: (σ*)<sup>2</sup> dominates; large R: all three configurations vanish identically",
+          "Both near equilibrium and at large R, σ<sup>2</sup> accounts for nearly 100% of the wavefunction"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "Why does RHF predict the dissociation energy of H<sub>2</sub> poorly?",
+        options: [
+          "Keeping both electrons in σ introduces high-energy ionic terms alongside covalent ones at large R",
+          "Allowing electrons to separate onto distinct atoms too early lowers the energy below -1 E<sub>h</sub>",
+          "Omitting nuclear-nuclear repulsion causes the potential energy curve to remain purely attractive",
+          "Two-electron exchange integrals diverge mathematically once the H–H bond exceeds two Bohr"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "How does RHF typically err for equilibrium bond lengths, vibrational wavenumbers, and dissociation energies?",
+        options: [
+          "Underestimates bond length and dissociation energy; overestimates vibrational wavenumber",
+          "Overestimates bond length and dissociation energy; underestimates vibrational wavenumber",
+          "Underestimates bond length and vibrational wavenumber; overestimates dissociation energy",
+          "Overestimates bond length and vibrational wavenumber; predicts exact dissociation energies"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "How do typical HF potential-curve errors affect predicted rotational constants B and vibrational wavenumbers?",
+        options: [
+          "Too-short bond overestimates B; too-steep potential overestimates wavenumber",
+          "Too-long bond underestimates B; too-shallow potential underestimates wavenumber",
+          "Too-short bond underestimates B; too-steep potential overestimates wavenumber",
+          "Too-long bond overestimates B; too-shallow potential leaves wavenumber unaffected"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "Why does Hartree-Fock overestimate the singlet–triplet energy gap of O<sub>2</sub>?",
+        options: [
+          "Paired singlet electrons have more correlation energy, which HF misses, penalising the singlet",
+          "Unpaired triplet electrons carry higher correlation energy, which HF over-stabilises relative to singlet",
+          "HF wrongly places the singlet below the triplet by omitting exchange integrals in triplet states",
+          "HF treats singlet O<sub>2</sub> with UHF and triplet O<sub>2</sub> with RHF, introducing a basis-set mismatch"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "Which electronic spin state is the ground state of O<sub>2</sub>?",
+        options: [
+          "Triplet",
+          "Closed-shell singlet",
+          "Open-shell quintet state",
+          "Doubly degenerate doublet state"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "Why can RHF and CISD disagree on the relative energies of structural isomers?",
+        options: [
+          "Correlation energy differs between isomers, shifting relative stabilities when omitted in RHF",
+          "RHF assigns a different basis set to each isomer, whereas CISD enforces one shared basis",
+          "CISD automatically adds zero-point vibrational energy, whereas RHF reports electronic energy alone",
+          "RHF neglects nuclear repulsion between non-bonded atoms, whereas CISD restores all nuclear terms"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "What is the practical consequence of correlation energy varying with molecular geometry or between isomers?",
+        options: [
+          "HF relative stabilities carry errors; CISD or DFT is generally more reliable",
+          "HF relative energies remain strictly exact because correlation cancels completely between any isomers",
+          "Only minimal-basis RHF can rank conformers reliably without suffering from correlation bias",
+          "CISD and DFT always yield identical relative energies to RHF once geometries are optimised"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "How is an estimate of correlation energy calculated from a table of RHF and CISD energies?",
+        options: [
+          "E<sub>corr</sub> ≈ E(CISD) - E(RHF), giving a negative partial estimate",
+          "E<sub>corr</sub> ≈ E(RHF) - E(CISD), giving a positive exact correlation energy",
+          "E<sub>corr</sub> ≈ [E(CISD) + E(RHF)] / 2, averaging both methods toward the HF limit",
+          "E<sub>corr</sub> ≈ E(CISD) / E(RHF), giving a dimensionless fraction of recovered correlation"
+        ]
+      },
+      {
+        topic: "Electron Correlation & CI",
+        q: "Why does CISD at a fixed finite basis set never reach the exact molecular energy?",
+        options: [
+          "Finite basis misses the HF limit, and CISD omits triple and higher excitations",
+          "CISD violates the variation theorem and always converges above the Hartree-Fock reference",
+          "CISD excludes single excitations, which carry most of the dynamic electron correlation",
+          "CISD approximates the electronic kinetic energy operator using a local density functional"
+        ]
+      },
+
+      // --- 7. Density Functional Theory (66–77) ---
+      {
+        topic: "Density Functional Theory",
+        q: "What fundamental quantity does DFT use instead of the many-electron wavefunction?",
+        options: [
+          "Electron density ρ(x, y, z), depending on only three spatial coordinates",
+          "Two-electron pair density matrix, depending on 3N spatial and N spin coordinates",
+          "Nuclear probability density, depending solely on internuclear distances and bond angles",
+          "Canonical partition function integrating over all thermally populated molecular orbitals"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "Why is the word 'functional' used in Density Functional Theory?",
+        options: [
+          "Energy is a function of density, which is itself a function",
+          "DFT was designed primarily to classify organic functional groups in medium-sized molecules",
+          "Kohn-Sham orbitals must always form a complete orthonormal set of analytic basis functions",
+          "Total energy is fitted as an empirical polynomial function of experimental bond energies"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "What does the Kohn-Sham approach do in practical DFT calculations?",
+        options: [
+          "Builds ρ from LCAO orbitals so HF bases can be reused: E = T + E<sub>nuc</sub> + J + E<sub>xc</sub>",
+          "Eliminates orbitals completely and computes the exact kinetic energy directly from ρ alone",
+          "Evaluates exact full-CI energies by substituting the electron density into a Slater determinant",
+          "Replaces nucleus-electron attraction with an empirical classical force field for heavy atoms"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "Which term in the Kohn-Sham DFT energy expression is unknown and must be approximated?",
+        options: [
+          "Exchange-correlation functional E<sub>xc</sub>",
+          "Classical Coulomb electron-electron repulsion J",
+          "Nucleus-electron electrostatic attraction E<sub>nuc</sub>",
+          "Fixed nuclear-nuclear electrostatic repulsion V<sub>NN</sub>"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "Which sequence correctly orders the hierarchy of DFT functionals from simplest to more advanced?",
+        options: [
+          "LDA → GGA → meta-GGA → hybrids (mixing in exact HF exchange)",
+          "Hybrids (HF exchange only) → LDA (adds gradient) → GGA (adds spin) → meta-GGA",
+          "GGA (solid metals) → LDA (molecules) → STO-3G → hybrids (full CI correlation)",
+          "LDA (exact exchange) → meta-GGA (no gradient) → GGA (dispersion) → Kohn-Sham limit"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "Can the variation theorem be used to judge which DFT functional is more accurate?",
+        options: [
+          "No; a lower DFT energy is not necessarily closer to exact",
+          "Yes; every DFT functional strictly produces an upper bound to the exact ground-state energy",
+          "Yes, provided a hybrid functional is paired with a split-valence polarised basis set",
+          "No, because Kohn-Sham DFT always outputs positive rather than negative total energies"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "Which intermolecular interactions do standard DFT functionals fail to describe properly?",
+        options: [
+          "Dispersion (van der Waals) forces",
+          "Covalent sigma-bond stretching near equilibrium",
+          "Classical nucleus-electron electrostatic attraction",
+          "Strong ionic attraction between opposite point charges"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "How do DFT and HF compare for molecular geometries/vibrations versus orbital properties?",
+        options: [
+          "DFT is better for PES, geometries, and vibrations; HF is better for orbital properties like IE",
+          "HF is better for geometries and vibrational frequencies; DFT is strictly better for ionisation energies",
+          "Both produce identical geometries and frequencies, differing only in how nuclear repulsion is treated",
+          "DFT cannot optimise geometries because Kohn-Sham orbitals lack analytical energy derivatives"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "When should you prefer HF over DFT (and vice versa) based on the general course trends?",
+        options: [
+          "HF for orbital energies (-E<sub>HOMO</sub>); DFT for potential energy surfaces and vibrations",
+          "DFT for Koopmans' ionisation energies (-E<sub>HOMO</sub>); HF for accurate harmonic force constants",
+          "HF for dispersion-bound dimers; DFT exclusively for one-electron hydrogenic ions",
+          "DFT for core-level orbital energies; HF for modelling transition-metal reaction barriers"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "How is a molecule's first ionisation energy estimated directly from an HF calculation?",
+        options: [
+          "IE ≈ -E(HOMO)",
+          "IE ≈ E(LUMO) - E(HOMO) (the orbital gap)",
+          "IE ≈ +E(HOMO) + E(LUMO)",
+          "IE ≈ -2 × E(1s core orbital)"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "Why does the HF estimate -E(HOMO) still differ from experimental ionisation energy at the basis limit?",
+        options: [
+          "Correlation is omitted and orbital relaxation upon ionisation is ignored",
+          "The Born-Oppenheimer approximation breaks down completely when a single electron is removed",
+          "The variation theorem drives -E(HOMO) toward zero as the basis set approaches completeness",
+          "Hartree-Fock neglects the kinetic energy contribution of the highest occupied molecular orbital"
+        ]
+      },
+      {
+        topic: "Density Functional Theory",
+        q: "How does the HF ionisation energy of CO behave as the basis improves, relative to experiment (14.01 eV)?",
+        options: [
+          "Rises from ~11.0 to ~13.1 eV, staying below 14.01 eV due to missing correlation",
+          "Falls from ~16.5 to ~14.8 eV, staying above 14.01 eV due to basis-set superposition error",
+          "Converges exactly to 14.01 eV once a TZVP basis set is reached, because HF is exact for CO",
+          "Oscillates randomly between 10 eV and 18 eV because Koopmans' theorem ignores nuclear repulsion"
+        ]
+      },
+
+      // --- 8. Boltzmann & Partition Functions (78–91) ---
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "What is the Boltzmann factor, and how is β defined?",
+        options: [
+          "exp(-βΔE), with β = 1/(RT) per mole or 1/(k<sub>B</sub>T) per molecule",
+          "exp(+βΔE), with β = RT per mole or k<sub>B</sub>T per single molecule",
+          "exp(-ΔE / β), with β = 1/(RT) per mole or 1/(k<sub>B</sub>T) per molecule",
+          "β exp(-ΔE), where β = h / (k<sub>B</sub>T) for both molar and molecular energies"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "Why must β be chosen consistently with the units of energy in Boltzmann calculations?",
+        options: [
+          "Molar energies require β = 1/(RT); per-molecule energies (J) require β = 1/(k<sub>B</sub>T)",
+          "Molar energies require β = 1/(k<sub>B</sub>T); per-molecule energies require β = 1/(RT)",
+          "Using 1/(RT) changes the sign of the exponent from negative to positive",
+          "Consistency matters only at temperatures below 1 K where Stirling's approximation fails"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "What does the molecular partition function q = Σ g<sub>i</sub> exp(-βE<sub>i</sub>) physically represent?",
+        options: [
+          "Sum of Boltzmann factors: thermally accessible states, normalising state fractions to 1",
+          "Exact internal energy of a single molecule divided by the Boltzmann constant k<sub>B</sub>",
+          "Equilibrium probability that a molecule occupies its highest excited quantum state at temperature T",
+          "Ratio of the highest thermally populated energy level to the molecular zero-point energy"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "With a non-degenerate ground state at E<sub>0</sub> = 0, what is the minimum possible value of q and why?",
+        options: [
+          "1, since E = 0 always contributes e<sup>0</sup> = 1",
+          "0, because every Boltzmann factor drops to zero as T approaches 0 K",
+          "k<sub>B</sub>T, because thermal energy sets a strict lower bound on accessible states",
+          "∞, because an infinite ladder of quantum levels lies above the ground state"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "Which formula gives the equilibrium fraction f(i) of molecules in level i (degeneracy g<sub>i</sub>)?",
+        options: [
+          "f(i) = g<sub>i</sub> exp(-βE<sub>i</sub>) / q",
+          "f(i) = q exp(-βE<sub>i</sub>) / g<sub>i</sub>",
+          "f(i) = g<sub>i</sub> exp(+βE<sub>i</sub>) / q",
+          "f(i) = E<sub>i</sub> exp(-βg<sub>i</sub>) / q"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "How is the equilibrium population ratio f(i)/f(j) between levels i and j expressed?",
+        options: [
+          "(g<sub>i</sub> / g<sub>j</sub>) exp[-β(E<sub>i</sub> - E<sub>j</sub>)]",
+          "(g<sub>j</sub> / g<sub>i</sub>) exp[-β(E<sub>i</sub> + E<sub>j</sub>)]",
+          "(E<sub>i</sub> / E<sub>j</sub>) exp[-β(g<sub>i</sub> - g<sub>j</sub>)]",
+          "(g<sub>i</sub> / g<sub>j</sub>) exp[+β(E<sub>i</sub> - E<sub>j</sub>)]"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "How does a level's degeneracy g affect its equilibrium population?",
+        options: [
+          "Holds g times as many molecules as a non-degenerate level at the same energy",
+          "Reduces population by a factor of 1/g because molecules split across degenerate sublevels",
+          "Shifts the level's energy upward by g × k<sub>B</sub>T before entering the Boltzmann exponential",
+          "Has no effect on populations unless the temperature exceeds the vibrational temperature"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "How are relative energy ΔE and partition function q found for two conformers from NMR populations f<sub>1</sub>, f<sub>2</sub>?",
+        options: [
+          "ΔE = -RT ln[(f<sub>2</sub>/g<sub>2</sub>)/(f<sub>1</sub>/g<sub>1</sub>)] and q = g<sub>1</sub> + g<sub>2</sub> exp(-βΔE)",
+          "ΔE = +RT ln[(f<sub>2</sub> g<sub>2</sub>)/(f<sub>1</sub> g<sub>1</sub>)] and q = g<sub>1</sub> × g<sub>2</sub> exp(-βΔE)",
+          "ΔE = -k<sub>B</sub>T ln(f<sub>2</sub> - f<sub>1</sub>) and q = (g<sub>1</sub> + g<sub>2</sub>) / exp(-βΔE)",
+          "ΔE = -RT (f<sub>2</sub> / f<sub>1</sub>) and q = 1 + exp(+βΔE)"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "What happens to level populations and q when temperature increases?",
+        options: [
+          "Higher levels populate more, q increases, and higher-degeneracy states are favoured",
+          "Molecules condense into the ground state, q approaches 1, and degeneracy ceases to matter",
+          "Higher levels populate more, while q decreases because β becomes smaller at high T",
+          "Populations become independent of degeneracy as all energy levels drop downward together"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "How is the average molecular energy ⟨E⟩ computed from level energies E<sub>i</sub> and q?",
+        options: [
+          "⟨E⟩ = (1/q) Σ E<sub>i</sub> g<sub>i</sub> exp(-βE<sub>i</sub>) = Σ f(i) E<sub>i</sub>",
+          "⟨E⟩ = q Σ E<sub>i</sub> g<sub>i</sub> exp(-βE<sub>i</sub>) = Σ E<sub>i</sub> / f(i)",
+          "⟨E⟩ = (1/q) Σ g<sub>i</sub> exp(-βE<sub>i</sub>), independent of E<sub>i</sub> values",
+          "⟨E⟩ = Σ (E<sub>i</sub> / g<sub>i</sub>) ln[f(i)] over all levels"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "How does the average energy of a two-state system vary as temperature increases from 0 K?",
+        options: [
+          "Rises from zero as the upper state populates, approaching a high-T plateau",
+          "Increases linearly without bound as T → ∞ because thermal energy grows indefinitely",
+          "Decreases from the upper-state energy down to zero once both states become equally populated",
+          "Remains strictly zero until k<sub>B</sub>T equals the energy gap, then jumps discontinuously"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "For equally spaced levels with ε = 6.0 × 10<sup>-21</sup> J at 300 K (ε/k<sub>B</sub>T = 1.45), what is the approximate value of q from the first five terms?",
+        options: [
+          "About 1.31 (1 + 0.235 + 0.055 + 0.013 + 0.003; exact 1.307)",
+          "About 0.31, because the ground-state n = 0 term contributes zero to the partition sum",
+          "About 5.00, since five terms are summed and each Boltzmann factor approaches unity at 300 K",
+          "About 14.5, because q scales linearly with 10 × (ε / k<sub>B</sub>T) for equally spaced ladders"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "What is the continuous Boltzmann distribution f(E) = β exp(-βE), and why is it central to kinetics?",
+        options: [
+          "Integrating above E<sub>a</sub> gives exp(-βE<sub>a</sub>), the origin of the Arrhenius exponential",
+          "It proves that every colliding molecule carries identical energy E<sub>a</sub> at the transition state",
+          "Integrating from 0 to E<sub>a</sub> yields the Arrhenius pre-exponential factor A directly without partition functions",
+          "It shows that reaction rate constants decay exponentially as temperature rises"
+        ]
+      },
+      {
+        topic: "Boltzmann & Partition Functions",
+        q: "How does the high-energy tail of the Boltzmann distribution above an activation barrier E<sub>a</sub> change as T rises?",
+        options: [
+          "Gets larger, so more molecules can cross the barrier",
+          "Gets smaller, so fewer colliding molecules exceed the activation barrier",
+          "Keeps constant area while shifting strictly toward lower kinetic energies",
+          "Disappears completely once thermal energy k<sub>B</sub>T exceeds half the barrier height"
+        ]
+      },
+
+      // --- 9. Entropy, Microstates & Distributions (92–106) ---
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "What is Boltzmann's statistical definition of entropy S?",
+        options: [
+          "S = k<sub>B</sub> ln W",
+          "S = k<sub>B</sub> W ln W (for large W)",
+          "S = R / ln W",
+          "S = -k<sub>B</sub> exp(-W)"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "How do a microstate, a distribution, and a macrostate differ?",
+        options: [
+          "Microstate: each particle's level; distribution: counts per level; macrostate: bulk E and N",
+          "Macrostate: individual particle coordinates; microstate: average occupancies; distribution: temperature and pressure",
+          "Distribution: one unique arrangement of labelled particles; microstate: all arrangements sharing total energy",
+          "Microstate and distribution are identical terms; macrostate refers exclusively to the zero-kelvin ground state"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "Which two conservation constraints must every allowed microstate of an isolated system satisfy?",
+        options: [
+          "Fixed total energy and fixed total particle number",
+          "Fixed temperature and fixed number of degenerate energy levels",
+          "Fixed external pressure and fixed mean kinetic energy per level",
+          "Fixed total entropy and fixed population of the ground level"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "How is the number of microstates W calculated for a distribution {n<sub>0</sub>, n<sub>1</sub>, n<sub>2</sub>, ...} of N particles?",
+        options: [
+          "W = N! / (n<sub>0</sub>! n<sub>1</sub>! n<sub>2</sub>! ...)",
+          "W = (n<sub>0</sub>! n<sub>1</sub>! n<sub>2</sub>! ...) / N!",
+          "W = N! × (n<sub>0</sub> + n<sub>1</sub> + n<sub>2</sub> + ...)",
+          "W = N<sup>n<sub>0</sub></sup> × N<sup>n<sub>1</sub></sup> × N<sup>n<sub>2</sub></sup> ..."
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "What does the principle of equal a priori probability state?",
+        options: [
+          "Every microstate consistent with the macrostate is equally likely",
+          "Every distinct energy distribution possesses the exact same number of microstates W",
+          "Every accessible quantum energy level holds an equal population of particles at equilibrium",
+          "Every molecule has an equal probability of temporarily violating total energy conservation"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "Which distribution has the highest entropy, and what form does it adopt at large N?",
+        options: [
+          "Largest W (most probable), becoming the Boltzmann distribution at large N",
+          "All particles placed in one single energy level, becoming a step function at large N",
+          "Smallest W (most ordered), because minimal disorder lowers the system's internal energy",
+          "A strictly uniform occupancy putting equal numbers of particles into every level"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "On a ladder of equally spaced levels, is the most probable distribution concentrated in one level or spread out?",
+        options: [
+          "Spread over several levels, giving far more arrangements (highest W)",
+          "All particles concentrated into one level, because fewer occupied levels maximise W",
+          "Split strictly 50/50 between the ground state and the highest energetically allowed level",
+          "Concentrated into the single highest possible level so every other level stays empty"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "For 8 particles on equally spaced levels (0, 1, 2...) with total energy 5, which distribution has the highest entropy?",
+        options: [
+          "2 + 1 + 1 + 1 (W = 280 out of 792)",
+          "5 alone (W = 8 out of 792 total microstates)",
+          "3 + 1 + 1 (W = 168 out of 792 total microstates)",
+          "1 × 5 (W = 56 out of 792 total microstates)"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "For 10 molecules on equally spaced levels with total energy 4, which distribution has the largest W?",
+        options: [
+          "2 + 1 + 1 (W = 360 out of 715)",
+          "1 × 4 (W = 210 out of 715 total microstates)",
+          "3 + 1 (W = 90 out of 715 total microstates)",
+          "2 + 2 (W = 45 out of 715 total microstates)"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "In that 10-molecule, total-energy-4 system (715 total microstates; W = 45 for 2+2 and W = 360 for 2+1+1), what average fraction occupies level 2?",
+        options: [
+          "About 0.063 (0.63 molecules), differing from large-N Boltzmann",
+          "Exactly 0.500 (5.0 molecules), matching the high-temperature equipartition limit",
+          "About 0.250 (2.5 molecules), because level 2 holds half the total system energy",
+          "Exactly 0.000, because particles in a 10-molecule system only populate levels 0 and 1"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "Why is it reasonable to equate the most probable distribution with the Boltzmann distribution for macroscopic systems?",
+        options: [
+          "At large N it dominates overwhelmingly and has Boltzmann form",
+          "For large N every allowed distribution has identical W, so any one gives Boltzmann form",
+          "At large N quantum energy spacings vanish, forcing all levels to hold equal populations",
+          "Boltzmann proved that non-most-probable microstates become quantum-mechanically forbidden at large N"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "Why is the molecular partition function q used instead of counting W directly for macroscopic systems?",
+        options: [
+          "For huge N the Boltzmann distribution dominates, and q counts its thermally accessible states",
+          "Because W becomes zero whenever N exceeds Avogadro's number in an ideal gas",
+          "Because q depends only on container volume and avoids needing any quantum energy levels",
+          "Because W applies solely to electronic states, whereas q covers nuclear and electronic states"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "How is the canonical partition function Q written for N indistinguishable independent particles, and why?",
+        options: [
+          "Q = q<sup>N</sup> / N!, preventing overcounting of identical particle arrangements",
+          "Q = N! × q<sup>N</sup>, multiplying by N! to count every distinct permutation of identical particles",
+          "Q = q / N!, converting single-molecule partition sums directly into molar thermodynamic quantities",
+          "Q = (q / N)<sup>N</sup>, normalising each individual molecular Boltzmann factor to unity"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "How is thermodynamic entropy S related to internal energy U and canonical partition function Q?",
+        options: [
+          "S = (U - U<sub>0</sub>)/T + k<sub>B</sub> ln Q",
+          "S = (U - U<sub>0</sub>)T - k<sub>B</sub> ln Q",
+          "S = k<sub>B</sub> T ln Q / (U - U<sub>0</sub>)",
+          "S = -(U - U<sub>0</sub>)/T + R / Q"
+        ]
+      },
+      {
+        topic: "Entropy, Microstates & Distributions",
+        q: "What is Stirling's approximation, and why is it essential in statistical mechanics?",
+        options: [
+          "ln(n!) ≈ n ln n - n, simplifying ln W to link S and ln q",
+          "n! ≈ n<sup>2</sup> exp(-n), converting discrete rotational energy sums into closed analytical integrals",
+          "ln(n!) ≈ n / ln n, cancelling the N! divisor from distinguishable crystal partition functions",
+          "exp(-n) ≈ 1 - n, linearising the harmonic vibrational partition function at cryogenic temperatures"
+        ]
+      },
+
+      // --- 10. Ideal Gases & Equipartition (107–110) ---
+      {
+        topic: "Ideal Gases & Equipartition",
+        q: "Which assumptions define the kinetic model of an ideal gas?",
+        options: [
+          "Negligible particle size, no internal structure, random velocities, collision-only interactions, wall-collision pressure",
+          "Fixed lattice spacing, strong van der Waals attractions, identical speed for all particles, inelastic wall collisions",
+          "Finite hard-sphere radii, quantised intermolecular bonds, and pressure caused solely by long-range electrostatic repulsion",
+          "Negligible molecular mass, zero translational kinetic energy, and pressure controlled purely by molecular rotation"
+        ]
+      },
+      {
+        topic: "Ideal Gases & Equipartition",
+        q: "How does gas pressure arise microscopically in the ideal gas model?",
+        options: [
+          "Elastic wall collisions reversing particle momentum by 2mv to exert force",
+          "Inelastic sticking of molecules to container walls, converting potential energy into heat",
+          "Long-range electrostatic repulsion between gas particles pushing outward on the vessel",
+          "Spontaneous radiative emission from excited molecular vibrations striking the container walls"
+        ]
+      },
+      {
+        topic: "Ideal Gases & Equipartition",
+        q: "What is the average translational kinetic energy of one mole of an ideal gas?",
+        options: [
+          "(3/2)RT, or (1/2)RT per translational degree of freedom",
+          "3RT, corresponding to RT per translational degree of freedom",
+          "(1/2)RT, divided equally across all three Cartesian spatial axes",
+          "(5/2)RT, combining translational kinetic and intermolecular potential energy terms"
+        ]
+      },
+      {
+        topic: "Ideal Gases & Equipartition",
+        q: "According to the equipartition theorem, how much molar energy does each active rotational vs vibrational mode contribute?",
+        options: [
+          "(1/2)RT per rotation; RT per vibration (kinetic + potential)",
+          "RT per rotational degree of freedom and (1/2)RT per vibrational mode",
+          "(1/2)RT identically for every rotational and every vibrational degree of freedom",
+          "(3/2)RT per rotational degree of freedom and 3RT per vibrational mode"
+        ]
+      },
+
+      // --- 11. Molecular Partition Functions (111–143) ---
+      {
+        topic: "Molecular Partition Functions",
+        q: "What is the typical magnitude order of q<sub>t</sub>, q<sub>R</sub>, and q<sub>v</sub> at room temperature, and why?",
+        options: [
+          "q<sub>t</sub> > q<sub>R</sub> > q<sub>v</sub>, because closer energy spacings yield larger q",
+          "q<sub>v</sub> > q<sub>R</sub> > q<sub>t</sub>, because vibrational quanta carry the largest individual energy packets",
+          "q<sub>R</sub> > q<sub>t</sub> > q<sub>v</sub>, because rotational states carry a growing (2J + 1) degeneracy factor",
+          "q<sub>t</sub> > q<sub>v</sub> > q<sub>R</sub>, because polyatomic molecules have more vibrational than rotational modes"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Why is the total molecular partition function written as the product q = q<sub>t</sub> × q<sub>R</sub> × q<sub>v</sub> × q<sub>e</sub>?",
+        options: [
+          "Independent degrees of freedom add in energy, so accessible states multiply",
+          "Partition functions are logarithmic quantities whose individual energies multiply directly",
+          "Multiplying ensures only the single largest partition function survives in thermodynamic equations",
+          "Multiplying guarantees the total molecular partition function always remains strictly less than 1"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Which model yields translational levels E<sub>i</sub> = i<sup>2</sup>h<sup>2</sup>/(8mX<sup>2</sup>), and why is i = 0 excluded?",
+        options: [
+          "Particle in a box; i = 0 gives a wavefunction that is zero everywhere",
+          "Harmonic oscillator; i = 0 is excluded because zero-point motion requires i ≥ 1",
+          "Linear rigid rotor; i = 0 is excluded because a stationary molecule has zero degeneracy",
+          "Free-electron plane wave; i = 0 is excluded because momentum vanishes inside the box"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Are molecular translational energy levels closely or widely spaced at room temperature?",
+        options: [
+          "Very closely spaced (i ≈ 10<sup>4</sup> for N<sub>2</sub> in a 1 μm box), making q<sub>t</sub> huge",
+          "Very widely spaced (comparable to electronic gaps), leaving almost all molecules in i = 1",
+          "Moderately spaced at ~3000 cm<sup>-1</sup>, matching the spacing of covalent stretching vibrations",
+          "Spaced by ~10 cm<sup>-1</sup>, roughly equal to the rotational spacing of light heteronuclear diatomics"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What is the thermal de Broglie wavelength Λ = (h<sup>2</sup>β / 2πm)<sup>1/2</sup>, and how does it depend on m and T?",
+        options: [
+          "Quantum thermal length scale; decreases as T or mass increases",
+          "Classical mean free path between collisions; increases as T and mass increase",
+          "Equilibrium covalent bond length; decreases with mass and stays independent of temperature",
+          "Container side length divided by N; increases with temperature while shrinking with mass"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How does raising temperature affect the thermal wavelength Λ and the 1D translational partition function q<sub>x</sub> = X/Λ?",
+        options: [
+          "Λ decreases, so more thermal wavelengths fit in the box and q<sub>x</sub> increases",
+          "Λ increases, so fewer thermal wavelengths fit in the box and q<sub>x</sub> decreases",
+          "Λ stays constant while X expands thermally, keeping q<sub>x</sub> unchanged at fixed volume",
+          "Λ decreases linearly as 1/T<sup>2</sup>, causing q<sub>x</sub> to double whenever T increases by 1 K"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Why must atomic mass units (amu) be converted to kg when calculating Λ?",
+        options: [
+          "All quantities must be in SI units (1 amu = 1.661 × 10<sup>-27</sup> kg)",
+          "Planck's constant h is defined in grams rather than kilograms in statistical mechanics",
+          "Atomic mass units apply only to nuclear spin states and not to translational motion",
+          "Converting to kg cancels Avogadro's number out of the Boltzmann constant k<sub>B</sub>"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How is the 3D translational partition function q<sub>t</sub> expressed in terms of volume V and Λ?",
+        options: [
+          "q<sub>t</sub> = V / Λ<sup>3</sup>, the number of Λ<sup>3</sup> cubes fitting in the box",
+          "q<sub>t</sub> = Λ<sup>3</sup> / V, the fraction of container volume occupied by one molecule",
+          "q<sub>t</sub> = V / Λ, the linear ratio of vessel volume to thermal wavelength",
+          "q<sub>t</sub> = (V × Λ)<sup>3</sup>, which grows larger whenever Λ increases at low T"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How does the translational partition function q<sub>t</sub> depend on molecular mass m and temperature T?",
+        options: [
+          "Increases with both m and T, because both shrink Λ and narrow level spacing",
+          "Decreases with m and increases with T, because heavier particles move slower",
+          "Increases with m and decreases with T, because hotter gases occupy fewer states",
+          "Depends solely on T and is completely independent of molecular mass m"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How is q<sub>t</sub> written for one mole of an ideal gas at constant pressure p?",
+        options: [
+          "q<sub>t</sub> = RT / (p Λ<sup>3</sup>)",
+          "q<sub>t</sub> = p Λ<sup>3</sup> / (RT)",
+          "q<sub>t</sub> = p / (RT Λ<sup>3</sup>)",
+          "q<sub>t</sub> = RT × p / Λ<sup>3</sup>"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "If the pressure of an ideal gas is halved at constant temperature, what happens to q<sub>t</sub> and q<sub>R</sub>?",
+        options: [
+          "q<sub>t</sub> doubles (∝ 1/p); q<sub>R</sub> is unchanged",
+          "Both q<sub>t</sub> and q<sub>R</sub> double because every molecular partition function scales linearly with volume",
+          "q<sub>t</sub> halves while q<sub>R</sub> doubles to keep total molecular entropy strictly invariant",
+          "Neither q<sub>t</sub> nor q<sub>R</sub> changes, because molecular partition functions depend only on temperature"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "If a gas is compressed into a smaller volume at fixed temperature, how do q<sub>t</sub> and q<sub>R</sub> change?",
+        options: [
+          "q<sub>t</sub> decreases (∝ V); q<sub>R</sub> is unchanged",
+          "q<sub>t</sub> increases (∝ 1/V), while q<sub>R</sub> decreases due to hindered molecular rotation",
+          "Both q<sub>t</sub> and q<sub>R</sub> decrease proportionally with the compressed container volume V",
+          "q<sub>t</sub> stays constant at fixed T, while q<sub>R</sub> increases as collision frequency rises"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What are typical 300 K orders of magnitude for Λ, molar q<sub>t</sub> (1 atm), and light diatomic q<sub>R</sub>?",
+        options: [
+          "Λ ≈ 10<sup>-11</sup> m, q<sub>t</sub> ≈ 10<sup>28</sup>, q<sub>R</sub> ≈ 10–100 (HCl ≈ 20)",
+          "Λ ≈ 10<sup>-6</sup> m, q<sub>t</sub> ≈ 10<sup>5</sup>, and q<sub>R</sub> ≈ 10<sup>15</sup> for light diatomics at 300 K",
+          "Λ ≈ 10<sup>-15</sup> m, q<sub>t</sub> ≈ 10<sup>2</sup>, and q<sub>R</sub> ≈ 1.001 for typical gas-phase diatomics",
+          "Λ ≈ 10<sup>-9</sup> m, q<sub>t</sub> ≈ 10<sup>12</sup>, and q<sub>R</sub> ≈ 10<sup>8</sup> (roughly equal to vibrational q<sub>v</sub>)"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Why is q<sub>t</sub> so much larger than q<sub>R</sub> for a gas molecule at room temperature?",
+        options: [
+          "Translational spacings (container-sized) are tiny compared with ~10 cm<sup>-1</sup> rotational spacings",
+          "Translational states carry a (2J + 1)<sup>2</sup> degeneracy factor absent from molecular rotation",
+          "Translational energy is proportional to mass, whereas rotational energy ignores molecular mass",
+          "Rotational motion is frozen out below 1000 K, keeping q<sub>R</sub> close to unity at 300 K"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What gradient is expected for a plot of ln(q<sub>t</sub>) against ln(T) at fixed volume vs fixed pressure?",
+        options: [
+          "3/2 at fixed volume; 5/2 at fixed pressure",
+          "5/2 at fixed volume and 3/2 at fixed pressure",
+          "1/2 at fixed volume and 1 at fixed pressure",
+          "3/2 at both fixed volume and fixed pressure since V cancels out"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "On a plot of ln(q<sub>t</sub>) vs ln(T) at fixed volume, what is the vertical order of N<sub>2</sub>, NH<sub>3</sub>, and H<sub>2</sub> from highest to lowest?",
+        options: [
+          "N<sub>2</sub> > NH<sub>3</sub> > H<sub>2</sub>, because q<sub>t</sub> ∝ m<sup>3/2</sup>",
+          "H<sub>2</sub> > NH<sub>3</sub> > N<sub>2</sub>, because lighter molecules travel faster and access more translational states",
+          "NH<sub>3</sub> > N<sub>2</sub> > H<sub>2</sub>, because polyatomic molecules possess more degrees of freedom than diatomics",
+          "All three gases lie on the exact same line because ideal gas volume is independent of identity"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "For the synthesis ½N<sub>2</sub> + 3/2H<sub>2</sub> → NH<sub>3</sub>, why is ΔS strongly negative?",
+        options: [
+          "Two moles of gas become one mole, sharply cutting translational entropy",
+          "NH<sub>3</sub> has a higher molecular mass than H<sub>2</sub>, lowering its rotational partition function",
+          "The reaction is exothermic, and all exothermic gas reactions must have negative ΔS",
+          "Ammonia is non-linear and loses all rotational degrees of freedom upon formation"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How does raising pressure affect q<sub>t</sub> at constant p and the equilibrium yield of NH<sub>3</sub>?",
+        options: [
+          "q<sub>t</sub> = RT/(pΛ<sup>3</sup>) falls with p, favouring fewer gas moles and raising NH<sub>3</sub> yield",
+          "q<sub>t</sub> rises linearly with p, favouring the reactant side and lowering NH<sub>3</sub> equilibrium yield",
+          "q<sub>t</sub> is unaffected by pressure, so equilibrium yield depends exclusively on temperature",
+          "Higher pressure increases Λ<sup>3</sup>, which shifts equilibrium toward the side with more gas moles"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How does increasing temperature affect the equilibrium yield of exothermic ammonia synthesis (ΔS &lt; 0)?",
+        options: [
+          "Makes -TΔS less favourable and shifts equilibrium to reactants, lowering yield",
+          "Makes -TΔS more negative, shifting equilibrium toward NH<sub>3</sub> and raising yield",
+          "Leaves equilibrium yield unchanged while increasing only the forward rate constant",
+          "Raises yield because higher T increases q<sub>t</sub> of NH<sub>3</sub> faster than for N<sub>2</sub> and H<sub>2</sub>"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What are the rotational energy levels ε<sub>J</sub> and degeneracies g<sub>J</sub> of a linear rigid rotor?",
+        options: [
+          "ε<sub>J</sub> = hcB J(J + 1) and g<sub>J</sub> = 2J + 1",
+          "ε<sub>J</sub> = hcB (J + 1/2) and g<sub>J</sub> = J<sup>2</sup>",
+          "ε<sub>J</sub> = hcB J<sup>2</sup> and g<sub>J</sub> = 2J",
+          "ε<sub>J</sub> = hcB J(J - 1) and g<sub>J</sub> = J + 1"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What is the high-temperature analytical rotational partition function q<sub>R</sub> for a linear molecule?",
+        options: [
+          "q<sub>R</sub> = k<sub>B</sub>T / (σ hcB)",
+          "q<sub>R</sub> = σ hcB / (k<sub>B</sub>T)",
+          "q<sub>R</sub> = 1 / [1 - exp(-hcB / k<sub>B</sub>T)]",
+          "q<sub>R</sub> = (k<sub>B</sub>T / σ hcB)<sup>3/2</sup>"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What is the symmetry number σ, and what are its values for HCl and N<sub>2</sub>?",
+        options: [
+          "Rotationally indistinguishable orientations: σ = 1 for HCl, σ = 2 for N<sub>2</sub>",
+          "Number of independent rotational axes: σ = 2 for HCl and σ = 3 for N<sub>2</sub>",
+          "Total nuclear spin multiplicity: σ = 2 for HCl and σ = 1 for N<sub>2</sub>",
+          "Number of covalent bonds in the molecule: σ = 1 for both HCl and N<sub>2</sub>"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "When does the analytical formula q<sub>R</sub> = k<sub>B</sub>T / (σ hcB) break down?",
+        options: [
+          "At low T (near or below θ<sub>R</sub>), where it can even give unphysical values &lt; 1",
+          "At very high temperatures well above θ<sub>R</sub>, where too many rotational levels become populated",
+          "For heavy molecules with large moments of inertia and very closely spaced rotational states",
+          "Whenever gas pressure exceeds 1 atm at room temperature, causing rotational levels to merge"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How is the rotational temperature θ<sub>R</sub> defined for a linear molecule, and when is the analytical q<sub>R</sub> accurate?",
+        options: [
+          "θ<sub>R</sub> = σ hcB / k<sub>B</sub>; accurate when T ≫ θ<sub>R</sub>",
+          "θ<sub>R</sub> = k<sub>B</sub> / (σ hcB); accurate only when T ≪ θ<sub>R</sub>",
+          "θ<sub>R</sub> = hν / k<sub>B</sub>; accurate specifically when T = θ<sub>R</sub>",
+          "θ<sub>R</sub> = 2πm / (h<sup>2</sup>k<sub>B</sub>); accurate whenever T &lt; θ<sub>R</sub>"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Why is J = 0 usually NOT the most populated rotational level at room temperature?",
+        options: [
+          "Growing degeneracy (2J + 1) outweighs gentle Boltzmann decay when spacing ≪ k<sub>B</sub>T",
+          "The J = 0 level is symmetry-forbidden by the Pauli exclusion principle in linear molecules",
+          "Rotational energy ε<sub>J</sub> initially decreases with J before rising at higher quantum numbers",
+          "Collisions rapidly pump all gas molecules out of J = 0 into excited vibrational states"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "For HCl (B = 10.593 cm<sup>-1</sup>) at 300 K, what are θ<sub>R</sub> and the population ratio f(J=1)/f(J=0)?",
+        options: [
+          "θ<sub>R</sub> ≈ 15 K; f(1)/f(0) ≈ 2.7 (J = 1 exceeds J = 0)",
+          "θ<sub>R</sub> ≈ 300 K; f(1)/f(0) ≈ 0.37 (J = 0 holds nearly all population)",
+          "θ<sub>R</sub> ≈ 4300 K; f(1)/f(0) ≈ 5 × 10<sup>-7</sup> (rotation is frozen out)",
+          "θ<sub>R</sub> ≈ 1.5 K; f(1)/f(0) ≈ 1.00 (all rotational levels are equally populated)"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Does a molecule with a larger moment of inertia (smaller B) have a larger or smaller q<sub>R</sub>?",
+        options: [
+          "Larger, because rotational levels sit closer together",
+          "Smaller, because a heavier rotor rotates more slowly and accesses fewer states",
+          "Identical, because moment of inertia cancels completely from the rotational sum",
+          "Smaller at 300 K, becoming larger only below the rotational temperature θ<sub>R</sub>"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What is the exact harmonic vibrational partition function q<sub>v</sub> (measured from the zero-point level)?",
+        options: [
+          "q<sub>v</sub> = 1 / [1 - exp(-hν / k<sub>B</sub>T)]",
+          "q<sub>v</sub> = 1 / [1 + exp(-hν / k<sub>B</sub>T)]",
+          "q<sub>v</sub> = exp(-hν / k<sub>B</sub>T) / [1 - exp(-hν / k<sub>B</sub>T)]",
+          "q<sub>v</sub> = k<sub>B</sub>T / (hν) (exact at all temperatures)"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Why is HCl almost entirely in v = 0 at 300 K while occupying many rotational J levels?",
+        options: [
+          "Vibrational gap (~3000 cm<sup>-1</sup>) ≫ k<sub>B</sub>T (~200 cm<sup>-1</sup>) ≫ rotational gap (~10 cm<sup>-1</sup>)",
+          "Rotational levels are non-degenerate, whereas large vibrational degeneracies suppress thermal excitation",
+          "Vibrational excitation is symmetry-forbidden in gas-phase HCl, whereas rotational transitions are allowed",
+          "Its rotational temperature is ~3000 K, whereas its vibrational temperature is only ~15 K"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "What is the approximate vibrational population ratio f<sub>1</sub>/f<sub>0</sub> of HCl (2991 cm<sup>-1</sup>) at 300 K?",
+        options: [
+          "About 5 × 10<sup>-7</sup> (virtually all in v = 0)",
+          "About 2.7 (more molecules in v = 1 than in v = 0)",
+          "About 0.24 (roughly one quarter excited to v = 1)",
+          "About 0.50 (half of the molecules thermally excited)"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How many vibrational modes do linear and non-linear N-atom molecules have?",
+        options: [
+          "3N - 5 (linear) and 3N - 6 (non-linear)",
+          "3N - 6 for linear molecules and 3N - 5 for non-linear molecules",
+          "3N - 3 for linear molecules and 3N - 4 for non-linear molecules",
+          "2N - 5 for linear molecules and 2N - 6 for non-linear molecules"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "Which vibrational modes contribute most strongly to q<sub>v</sub>?",
+        options: [
+          "Lowest-frequency modes, with the closest level spacings",
+          "Highest-frequency stretching modes, because they carry the largest zero-point energies",
+          "Totally symmetric stretches only, since bending modes cancel out in the product",
+          "Every vibrational mode contributes equally regardless of its wavenumber"
+        ]
+      },
+      {
+        topic: "Molecular Partition Functions",
+        q: "How many rotational degrees of freedom do linear and non-linear polyatomic molecules have?",
+        options: [
+          "Two (linear) and three (non-linear)",
+          "Three for linear molecules and two for non-linear molecules",
+          "One for linear molecules and three for non-linear molecules",
+          "Two for both linear and non-linear polyatomic molecules"
+        ]
+      },
+
+      // --- 12. Transition State Theory & Kinetics (144–161) ---
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "Which core assumptions define Transition State Theory (TST)?",
+        options: [
+          "TS in thermal equilibrium with reactants, product conversion probability 1, crossing frequency k<sub>B</sub>T / h",
+          "Reactants tunnel directly to products without an activated complex, crossing at a rate proportional to 1/T",
+          "The TS sits inside a deep potential minimum and converts irreversibly at a temperature-independent rate",
+          "Reactants and products share zero activation entropy while every vibrational mode freezes at the barrier"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "What is the geometric shape of the potential energy surface at a transition state?",
+        options: [
+          "Saddle point: maximum along reaction coordinate, minimum along all other modes",
+          "Local energy minimum along every coordinate, separated from reactants by a flat shelf",
+          "Global energy maximum along every single vibrational coordinate of the activated complex",
+          "Sharp cusp where two non-interacting electronic surfaces cross with zero curvature"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "How many internal modes of a transition state correspond to the reaction coordinate?",
+        options: [
+          "Exactly one; all other modes are normal vibrations",
+          "Two degenerate modes corresponding to forward and reverse passage across the barrier",
+          "Three modes matching the three Cartesian translational degrees of freedom of the complex",
+          "Zero vibrational modes, because the reaction coordinate is purely an electronic excitation"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "How does motion along the transition-state reaction coordinate differ from a normal vibration?",
+        options: [
+          "It is associated with an energy maximum rather than a minimum",
+          "It has an unusually large positive force constant and very high real wavenumber",
+          "It is a pure rigid rotation of the activated complex with zero potential change",
+          "Its frequency is strictly infinite, causing its partition function to equal zero"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "What is the Eyring / TST expression for the rate constant k?",
+        options: [
+          "k = (k<sub>B</sub>T / h) exp(-ΔG‡ / RT)",
+          "k = (h / k<sub>B</sub>T) exp(-ΔG‡ / RT)",
+          "k = (k<sub>B</sub>T / h) exp(+ΔG‡ / RT)",
+          "k = (RT / h) exp(-ΔS‡ / k<sub>B</sub>T)"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "How do you extract ΔG‡ from an experimental rate constant k using TST?",
+        options: [
+          "ΔG‡ = -RT ln(kh / k<sub>B</sub>T)",
+          "ΔG‡ = +RT ln(kh / k<sub>B</sub>T)",
+          "ΔG‡ = -k<sub>B</sub>T ln(k / h)",
+          "ΔG‡ = -RT exp(kh / k<sub>B</sub>T)"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "How does TST express the Arrhenius pre-exponential factor A in terms of ΔS‡ and partition functions?",
+        options: [
+          "A = (k<sub>B</sub>T / h) exp(ΔS‡ / R), where ΔS‡ = R ln(q‡ / q<sub>reactant</sub>)",
+          "A = (k<sub>B</sub>T / h) exp(-ΔH‡ / R), depending strictly on the electronic barrier height",
+          "A = (h / k<sub>B</sub>T) ln(q<sub>reactant</sub> / q‡), reflecting lost kinetic energy at the barrier",
+          "A = (k<sub>B</sub>T / h) (q<sub>reactant</sub> / q‡), independent of the activation entropy ΔS‡"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "If a transition state has a lower vibrational wavenumber than the reactant, what happens to A?",
+        options: [
+          "q‡ increases, ΔS‡ becomes more positive, and A increases",
+          "q‡ decreases due to wider spacings, making ΔS‡ negative and lowering A",
+          "A stays unchanged because vibrational partition functions always cancel in q‡ / q",
+          "ΔS‡ drops to zero and A collapses to the universal frequency k<sub>B</sub>T / h"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "For a conformational change, which degrees of freedom control the pre-exponential factor A?",
+        options: [
+          "Vibrations only (especially low-frequency), since translation and rotation cancel",
+          "Translations only, because molecular mass shifts significantly at the transition state",
+          "Rotations only, because all vibrational partition functions remain equal to 1",
+          "Electronic states only, because conformational changes require spin-forbidden jumps"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "Why can translation and rotation be neglected when computing ΔS‡ for C–N bond rotation in DMF?",
+        options: [
+          "Unimolecular change: mass is identical and moments of inertia nearly match, so both cancel",
+          "DMF is a linear molecule with zero rotational partition function in both states",
+          "At 403 K both translational and rotational motions are completely frozen out",
+          "The transition state breaks into two fragments whose translational terms exactly vanish"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "In DMF at 403 K, a mode drops from 120 cm<sup>-1</sup> (q<sub>v</sub> ≈ 2.87) to 110 cm<sup>-1</sup> in the TS (q<sub>v</sub> ≈ 3.08). What is ΔS‡?",
+        options: [
+          "About +0.6 J K<sup>-1</sup> mol<sup>-1</sup> (small and positive; looser TS)",
+          "About -0.6 J K<sup>-1</sup> mol<sup>-1</sup> (small and negative; tighter TS)",
+          "About +58 J K<sup>-1</sup> mol<sup>-1</sup> (large positive entropy from bond cleavage)",
+          "Exactly 0 J K<sup>-1</sup> mol<sup>-1</sup> because 10 cm<sup>-1</sup> is negligible at 403 K"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "For cyclohexane ring inversion when q‡ equals q<sub>reactant</sub>, what determines the rate constant k?",
+        options: [
+          "Only k<sub>B</sub>T / h and the barrier: k = (k<sub>B</sub>T / h) exp(-ΔE‡ / RT)",
+          "Only the translational partition function ratio multiplied by the Arrhenius factor",
+          "Only the rotational symmetry number σ divided by the experimental NMR frequency",
+          "The rate becomes temperature-independent and equals k<sub>B</sub> / h"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "Why do low-frequency vibrations dominate conformational changes in the pre-exponential factor A?",
+        options: [
+          "Their closer-spaced levels dominate q<sub>v</sub> and thus change q‡ / q the most",
+          "High-frequency stretches are omitted from TST because they cannot vibrate at a saddle point",
+          "Low-frequency modes carry the largest zero-point energies and dictate the activation enthalpy",
+          "Only low-frequency modes contribute to translational entropy during unimolecular isomerisation"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "In a bimolecular gas reaction, how does the rotational partition function of the TS typically affect A?",
+        options: [
+          "Larger TS moment of inertia (smaller B) raises q<sub>R</sub>(TS), increasing A",
+          "Smaller TS moment of inertia lowers q<sub>R</sub>(TS), reducing the pre-exponential factor A",
+          "Rotational partition functions cancel identically in all bimolecular gas-phase reactions",
+          "Linear transition states have zero rotational entropy, forcing q<sub>R</sub>(TS) to equal 1"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "For HI + Cl → [Cl···H···I]‡, how do q<sub>R</sub>(HI) ≈ 32 and q<sub>R</sub>(TS) ≈ 2800 compare, and what is the effect on A?",
+        options: [
+          "Ratio is ~90, so rotation boosts A roughly 90-fold",
+          "Ratio is ~1/90, so rotation slows the pre-exponential factor roughly 90-fold",
+          "The two rotational terms cancel out completely, leaving A unaffected by B",
+          "Rotation lowers A slightly because the linear TS has a larger rotational constant B"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "Why does deuterium substitution typically affect chemical reaction rates?",
+        options: [
+          "Lower deuterium ZPE raises the barrier (and alters partition functions in H + H<sub>2</sub> reactions)",
+          "Deuterium alters the Born-Oppenheimer electronic surface by increasing electron-electron repulsion",
+          "Deuterium raises the C–H vibrational wavenumber, populating higher excited states at 300 K",
+          "Deuterium doubles the nuclear charge of hydrogen, tightening electrostatic attraction to the leaving group"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "Why are NMR studies of slowly interconverting conformers run at low rather than high temperature?",
+        options: [
+          "Higher T speeds exchange until peaks coalesce; lower T keeps exchange slow",
+          "Higher T forces 100% of molecules into one single conformer via the Boltzmann factor",
+          "Higher T lowers the spectrometer magnetic field below the chemical-shift coalescence threshold",
+          "Lower T accelerates interconversion enough to sharpen the single averaged resonance"
+        ]
+      },
+      {
+        topic: "Transition State Theory & Kinetics",
+        q: "What happens if an NMR exchange experiment is repeated on a higher-field spectrometer?",
+        options: [
+          "Coalescence T rises (wider peak separation); ΔG‡ changes only slightly (a little larger)",
+          "Coalescence T drops sharply, causing the measured activation free energy ΔG‡ to halve",
+          "Coalescence T stays strictly identical, because peak separation in Hz is field-independent",
+          "Exchange stops completely at higher magnetic fields, preventing any coalescence from occurring"
+        ]
+      },
+
+      // --- 13. 1D Band Theory & Peierls Distortion (162–183) ---
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "For a 1D chain of s orbitals, what do the crystal orbitals at k = 0 and k = π/a look like?",
+        options: [
+          "k = 0: all in-phase (bonding, lowest); k = π/a: alternating signs (antibonding, highest)",
+          "k = 0: alternating signs (all antibonding, highest); k = π/a: all in-phase (all bonding, lowest)",
+          "Both k = 0 and k = π/a are completely non-bonding with nodes passing through every nucleus",
+          "k = 0 has nodes every two atoms; k = π/a is all in-phase with zero band dispersion"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "For 1D chains along z, which orbitals have lowest energy at k = 0 and which have highest?",
+        options: [
+          "Lowest at k = 0: s, p<sub>x</sub>, p<sub>y</sub>, d<sub>z<sup>2</sup></sub>; highest at k = 0: σ-type p<sub>z</sub>",
+          "Highest at k = 0: s and p<sub>z</sub>; lowest at k = 0: p<sub>x</sub>, p<sub>y</sub>, and d<sub>z<sup>2</sup></sub>",
+          "All s, p, and d orbitals always have their lowest energy at k = 0 regardless of symmetry",
+          "Highest at k = 0: p<sub>x</sub> and p<sub>y</sub>; lowest at k = 0: s and σ-type p<sub>z</sub>"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "What is the first Brillouin zone of a 1D crystal with repeat distance a?",
+        options: [
+          "-π/a ≤ k ≤ +π/a, containing all unique k values",
+          "0 ≤ k ≤ +2π/a, excluding all negative wavevector momentum states",
+          "-a/2 ≤ k ≤ +a/2 in real space between neighbouring unit cells",
+          "The energy span between the bottom of the valence band and E<sub>F</sub>"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "How many distinct values of k exist in one band of a 1D crystal with N unit cells?",
+        options: [
+          "N",
+          "2N (counting spin states)",
+          "N / 2 (positive k only)",
+          "N<sup>2</sup> (all cell pairs)"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "Why is a 1D band structure always symmetrical about k = 0?",
+        options: [
+          "E(+k) = E(-k): equal energy with opposite momentum",
+          "Negative k values represent empty antibonding states with mirrored phase signs",
+          "The Fermi level always sits strictly at k = 0 for every 1D chain",
+          "Brillouin zones are only defined for crystals containing inversion centres"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "Where is the density of states (DOS) highest and lowest in a simple 1D band?",
+        options: [
+          "Highest at band edges (low dE/dk); lowest in the middle (high dE/dk)",
+          "Highest in the exact middle of the band and zero at both band edges",
+          "Strictly uniform across the entire energy width of every 1D band",
+          "Highest solely at the Fermi level regardless of band slope or filling"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "What happens to a 1D chain's band width if the interatomic repeat distance a increases?",
+        options: [
+          "Decreases, as weaker overlap pushes the bottom up and top down",
+          "Increases, because electrons gain more space to delocalise along the chain",
+          "Stays constant while the entire band shifts downward in absolute energy",
+          "Splits into twice as many bands without changing the total energy width"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "Which orbitals form broad bands and which form narrow bands in a crystal?",
+        options: [
+          "Valence orbitals (strong overlap) form broad bands; core orbitals form narrow, atomic-like bands",
+          "Core orbitals form broad bands from strong nuclear pull; valence orbitals form flat, narrow bands",
+          "Only d orbitals form broad bands; s and p orbitals stay strictly flat across k",
+          "All occupied orbitals have equal band widths determined solely by the lattice constant a"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "Why do s and p<sub>z</sub> bands mix along a 1D z-axis chain, whereas s and p<sub>x</sub> do not?",
+        options: [
+          "s and p<sub>z</sub> share σ symmetry; p<sub>x</sub> and p<sub>y</sub> have π symmetry",
+          "s and p<sub>z</sub> are always degenerate at k = 0, whereas p<sub>x</sub> lies far higher",
+          "p<sub>x</sub> orbitals have zero electron density along z and cannot form a 1D band",
+          "s orbitals can only overlap with orbitals oriented perpendicular to the chain axis"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "What is the main effect of s–p<sub>z</sub> band mixing in a 1D chain?",
+        options: [
+          "s band shifts down, p<sub>z</sub> shifts up, and the bands avoid crossing",
+          "s and p<sub>z</sub> bands merge into a single completely flat band of zero width",
+          "p<sub>z</sub> drops below the s band at every k-point, inverting their energy order",
+          "The Brillouin zone doubles in width while both bands cross freely at π/(2a)"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "How many electrons per atom can the σ, degenerate π (p<sub>x</sub>, p<sub>y</sub>), and σ* bands of a 2s/2p chain hold?",
+        options: [
+          "σ: 2, π: 4, σ*: 2",
+          "σ: 1, π: 2, σ*: 1 (half-spin occupancy)",
+          "σ: 4, π: 2, σ*: 2",
+          "σ: 2, π: 2, σ*: 4"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "What electronic behaviour does simple 1D band theory predict for chains of Be, B, and C?",
+        options: [
+          "Be: insulator/semiconductor; B: metal; C: half-filled π (Peierls-unstable metal)",
+          "Be: metal; B: closed-shell insulator; C: completely filled stable semiconductor",
+          "All three chains are insulators because 2s and 2p bands never overlap in 1D",
+          "Be: half-filled metal; B: Peierls insulator; C: completely filled σ* metal"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "What is a Peierls distortion?",
+        options: [
+          "Distortion of a half-filled band opening a gap at E<sub>F</sub>, turning a metal insulating",
+          "Thermal lattice expansion of a metal that closes its band gap and raises conductivity",
+          "Spin-pairing transition in a wide-gap insulator that converts it into a superconductor",
+          "Isotropic compression of a 3D cubic solid that preserves every band degeneracy"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "What structural change does a Peierls distortion cause in a 1D chain of H atoms?",
+        options: [
+          "Dimerisation into alternating short and long H–H distances (H<sub>2</sub> units)",
+          "Uniform expansion of every H–H bond until all atoms become completely isolated",
+          "Regular trimerisation into linear H<sub>3</sub> units separated by equal metallic spacings",
+          "Uniform compression of all bonds, doubling the metallic band width without opening a gap"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "Why is pure polyacetylene insulating whereas iodine-doped polyacetylene conducts like a metal?",
+        options: [
+          "Pure has a half-filled π band (Peierls C–C/C=C gap); iodine oxidises it off half-filling",
+          "Pure polyacetylene lacks π electrons; iodine injects free electrons into an empty σ* band",
+          "Iodine forms continuous metallic wires alongside an insulating polyacetylene backbone",
+          "Pure polyacetylene is metallic at 300 K, and iodine doping suppresses phonon scattering"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "Why does slight oxidation or reduction prevent a 1D chain from undergoing a Peierls distortion?",
+        options: [
+          "Off half-filling, opening a gap at the half-filled position no longer lowers energy",
+          "Extra charges stiffen the nuclear lattice so atoms can no longer shift positions",
+          "Doping doubles the Brillouin zone width, eliminating all band-folding instabilities",
+          "Oxidation empties the entire valence band, turning the chain into a trivial closed-shell insulator"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "How does a polymethine wire's HOMO–LUMO gap behave with length in the particle-in-a-box model vs reality?",
+        options: [
+          "Model shrinks to zero (metal); real long wires undergo Peierls bond alternation (insulator)",
+          "Model grows linearly with chain length, whereas real chains turn metallic past ten carbons",
+          "Both model and experiment keep the gap fixed at the ethylene value for all lengths",
+          "Model stays insulating at every length, whereas real infinite wires become superconducting"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "How does doubling the unit cell of a 1D chain (a → 2a) change its band structure?",
+        options: [
+          "Twice as many bands, Brillouin zone halves to ±π/(2a), and the band folds back",
+          "Half as many bands, Brillouin zone doubles to ±2π/a, and the band width doubles",
+          "Band count stays unchanged while the Fermi level shifts directly to k = 0",
+          "All bands flatten to zero width because atoms in the doubled cell stop overlapping"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "How many bands arise from a crystal with n atoms per unit cell and one orbital per atom?",
+        options: [
+          "n bands",
+          "2n bands (one per electron)",
+          "n / 2 bands (paired cells)",
+          "n<sup>2</sup> bands (all inter-atom overlaps)"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "At which wavevector k does a half-filled 1D s band cross the Fermi level?",
+        options: [
+          "k = ±π/(2a)",
+          "k = ±π/a (the zone boundary)",
+          "k = 0 (the Brillouin zone centre)",
+          "k = ±2π/a (second zone edge)"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "What drives the fragmentation of a 1D Li chain into Li<sub>4</sub> units?",
+        options: [
+          "Lowering of electronic energy as a Peierls-type gap opens at E<sub>F</sub>",
+          "Strong core-orbital overlap pushing the 1s band above the 2s valence band",
+          "Magnetic alignment of 2s spins forcing lithium atoms into isolated tetramers",
+          "Thermal phonon scattering above 300 K breaking metallic bonds symmetrically"
+        ]
+      },
+      {
+        topic: "1D Band Theory & Peierls Distortion",
+        q: "In the 4-atom-cell (Li<sub>4</sub>) band picture, what band filling creates a gap and stabilises fragmentation?",
+        options: [
+          "Four bands with the lowest two filled by the cell's four electrons",
+          "Two bands with the lowest one half-filled by two valence electrons",
+          "Four bands all partially filled by one electron each to maximise conductivity",
+          "Four bands with all four completely filled by eight electrons per unit cell"
+        ]
+      },
+
+      // --- 14. 2D/3D Lattices & Molecular Metals (184–207) ---
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "What are the four standard special k-points of a 2D square lattice?",
+        options: [
+          "Γ(0, 0), X(π/a, 0), Y(0, π/a), M(π/a, π/a)",
+          "Γ(0, 0), X(2π/a, 0), Y(0, 2π/a), and R(π/a, π/a)",
+          "Γ(π/a, π/a), X(0, 0), Y(π/a, 0), and M(0, π/a)",
+          "K(0, 0), X(π/2a, 0), Y(0, π/2a), and M(π/2a, π/2a)"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "How are fractional k-point coordinates (such as ½) related to π/a notation?",
+        options: [
+          "Coordinate ½ means π/a, e.g. X(½, 0, 0) = (π/a, 0, 0)",
+          "Coordinate ½ means π/(2a), so the zone boundary sits at coordinate 1",
+          "Coordinate ½ means 2π/a, corresponding to a full reciprocal lattice vector",
+          "Coordinate ½ represents real-space half-cell distance a/2 rather than wavevector k"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "What is the energy ordering of special k-points for s orbitals on a 2D square lattice?",
+        options: [
+          "Γ lowest, M highest; X and Y degenerate and intermediate",
+          "M lowest, Γ highest; X and Y degenerate and intermediate",
+          "X and Y lowest, Γ intermediate, and M highest in energy",
+          "Γ and M degenerate and lowest; X and Y highest"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Why are X and Y degenerate for s orbitals on a 2D square lattice, but not for p<sub>x</sub> orbitals?",
+        options: [
+          "s is isotropic; p<sub>x</sub> has σ overlap along x and π overlap along y",
+          "p<sub>x</sub> orbitals have nodes at every lattice point along y, giving zero energy at Y",
+          "Placing p orbitals on the atoms breaks the four-fold geometry of the square lattice",
+          "X and Y are never degenerate for any orbital type on a 2D square lattice"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "What is the energy ordering of special k-points for p<sub>x</sub> orbitals on a 2D square lattice?",
+        options: [
+          "X lowest, Y highest; Γ and M intermediate",
+          "Γ lowest, M highest; X and Y degenerate and intermediate",
+          "Y lowest, X highest; Γ and M degenerate and intermediate",
+          "M lowest, X highest; Γ and Y intermediate"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "For p<sub>y</sub> orbitals on a 2D square lattice, which k-point is lowest and which is highest?",
+        options: [
+          "Y is lowest and X is highest",
+          "X is lowest and Y is highest (matching p<sub>x</sub>)",
+          "Γ is lowest and M is highest (matching s)",
+          "M is lowest and Γ is highest"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "If the repeat distance of a 2D lattice of p orbitals is increased, what happens to the X–Y energy difference?",
+        options: [
+          "Decreases, as weaker interactions narrow the band width",
+          "Increases, because larger spacing enhances σ–π anisotropy between X and Y",
+          "Stays strictly fixed because the ratio of σ to π overlap is constant",
+          "Reverses sign so X and Y swap energy order past a critical distance"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Along which conventional path is a 2D square-lattice band structure normally plotted?",
+        options: [
+          "Γ → X → M → Γ",
+          "X → Y → X → Y",
+          "Γ → R → K → Γ",
+          "M → X → Y → R"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "How can an electronically 2D or 3D band structure be displayed on 2D paper?",
+        options: [
+          "By plotting E along straight lines joining special high-symmetry k-points",
+          "By averaging E over all k<sub>y</sub> and k<sub>z</sub> values to leave a single 1D cosine curve",
+          "By plotting only the energy at Γ alongside the atomic ionisation potentials",
+          "By projecting the real-space atomic positions onto the energy axis"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "For a 3D simple cubic lattice of s orbitals, what are the special points and energy order?",
+        options: [
+          "Γ(0,0,0), X(½,0,0), M(½,½,0), R(½,½,½); Γ &lt; X &lt; M &lt; R",
+          "Γ(0,0,0), X(½,0,0), M(½,½,0), R(½,½,½); R &lt; M &lt; X &lt; Γ",
+          "Γ(0,0,0), X(½,0,0), Y(0,½,0), Z(0,0,½); Γ highest and X, Y, Z lowest",
+          "Γ(0,0,0), M(½,½,0), and R(½,½,½) are all degenerate at the band minimum"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Where does the Fermi level sit in a half-filled s band (e.g. Na or 2D square H), and what behaviour results?",
+        options: [
+          "Halfway up the band, giving metallic behaviour",
+          "At the very top of the band, giving an insulating closed shell",
+          "Inside an empty gap above the band, producing intrinsic semiconductivity",
+          "At the bottom edge of the band, preventing conduction at any temperature"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "What crystal symmetry results from elongating one edge of a cubic lattice?",
+        options: [
+          "Tetragonal",
+          "Orthorhombic (all three axes unequal)",
+          "Hexagonal close-packed symmetry",
+          "Rhombohedral (trigonal) symmetry"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "How does elongating one edge of a cubic lattice change its band structure?",
+        options: [
+          "Previously equivalent cubic points split; bands along the long axis narrow",
+          "All k-point degeneracies stay intact while bands along the long axis broaden",
+          "The total number of bands doubles immediately without changing cell atom count",
+          "Bands perpendicular to the long axis flatten to zero width while the long axis widens"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Why does a lower-symmetry lattice distortion lift electronic degeneracies?",
+        options: [
+          "Symmetry-related orbitals or k-points become inequivalent, splitting their energies",
+          "Reducing symmetry lowers the total electron count inside the first Brillouin zone",
+          "Distorting a lattice eliminates orbital overlap completely along every crystal axis",
+          "Lower symmetry forces the Fermi-Dirac step to sharpen into discrete atomic lines"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "What happens to a lattice's band structure when an extra atom is added at the centre of the unit cell?",
+        options: [
+          "Two atoms per cell give twice as many bands; interlayer interactions alter energies",
+          "Band count halves because the central atom merges adjacent Brillouin zones",
+          "Band count stays unchanged while the Fermi level simply shifts upward in energy",
+          "Interlayer overlap cancels out all dispersion, producing strictly flat atomic levels"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "How does the band structure of a 2D H square lattice change if short–long bonds form isolated H<sub>4</sub> squares?",
+        options: [
+          "Inter-square overlap weakens, so bands narrow and flatten toward isolated H<sub>4</sub> levels",
+          "Bands broaden dramatically as stronger intra-square bonds enhance 2D metallic delocalisation",
+          "All four bands merge into a single metallic band crossing the Fermi level at Γ",
+          "The Brillouin zone doubles in area while retaining the original un-folded s band"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "What happens to a 2D band structure when the unit cell is doubled along both x and y directions?",
+        options: [
+          "Brillouin zone shrinks and folds back, producing four bands instead of one",
+          "Brillouin zone doubles in area and unfolds into two wider bands",
+          "Band count doubles to two while the Brillouin zone area remains unchanged",
+          "The 2D band collapses into a 1D chain dispersion along the Γ → X line"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Which distortion converts a half-filled 2D square H lattice into an insulator?",
+        options: [
+          "Peierls-type pairing along one direction (H<sub>2</sub> units), opening a gap at E<sub>F</sub>",
+          "Uniform isotropic stretching of all H–H bonds equally in both x and y",
+          "Uniform isotropic compression of the square lattice to increase band width",
+          "Adding a small magnetic field while keeping every H–H bond length identical"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "In a molecular solid, which molecular orbitals form the valence and conduction bands?",
+        options: [
+          "HOMOs form the valence band; LUMOs form the conduction band",
+          "Core 1s orbitals form the valence band; occupied σ orbitals form the conduction band",
+          "LUMOs form the valence band; HOMOs form the conduction band",
+          "Only singly occupied radical orbitals can form valence or conduction bands"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Why is the organic charge-transfer salt TTF-TCNQ metallic?",
+        options: [
+          "Segregated π-stacks with ~0.59 e<sup>-</sup> transfer leave both donor and acceptor bands partially filled",
+          "Alternating mixed donor-acceptor stacks undergo complete 1 e<sup>-</sup> transfer to create 3D conductivity",
+          "Covalent C–C polymerisation links TTF and TCNQ into a continuous metallic σ-bonded sheet",
+          "Trace transition metal ions bridge the stacks and donate delocalised d electrons"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Why is TTF-TCNQ described as a 'one-dimensional metal'?",
+        options: [
+          "Conductivity is high along the stacks and much lower in other directions",
+          "It crystallises exclusively as isolated single-molecule-wide fibres with zero 3D packing",
+          "Electrons can only move in one direction (+k) and never in the reverse (-k) direction",
+          "Its band structure contains only a single k-point at Γ(0, 0, 0)"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "How does the electrical conductivity of TTF-TCNQ vary with temperature?",
+        options: [
+          "Metallic above 60 K (falls as T rises); semiconducting below 60 K",
+          "Semiconducting above 60 K (rises with T); metallic only below 60 K",
+          "Superconducting at room temperature and insulating above 400 K",
+          "Strictly temperature-independent from 4 K up to 300 K"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "Which condition would NOT explain why a TCNQ co-crystal with another aromatic molecule is an insulator?",
+        options: [
+          "Segregated π-stacks with partial charge transfer (0 &lt; n<sub>t</sub> &lt; 1)",
+          "Alternating mixed donor-acceptor stacks producing only filled or empty bands",
+          "Zero electron transfer (n<sub>t</sub> = 0) or complete transfer (n<sub>t</sub> = 1)",
+          "Absence of effective π-stacking, preventing 1D band formation"
+        ]
+      },
+      {
+        topic: "2D/3D Lattices & Molecular Metals",
+        q: "What happens in a donor-acceptor co-crystal when complete electron transfer (n<sub>t</sub> = 1) occurs?",
+        options: [
+          "Unstable half-filled bands open a gap, forming an insulating ionic (D•)<sup>+</sup>(A•)<sup>-</sup> solid",
+          "Both bands become completely empty, converting the crystal into a diamagnetic metal",
+          "Partial band filling is maximised, yielding peak metallic conductivity at all temperatures",
+          "Segregated stacks fuse covalently into a zero-gap graphene-like semi-metal"
+        ]
+      },
+
+      // --- 15. Qualitative Band Theory & Solids (208–225) ---
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "How are insulators, semiconductors, and metals distinguished by conductivity and its temperature trend?",
+        options: [
+          "Insulators: very low; semiconductors: intermediate, rises with T; metals: high, falls with T",
+          "Insulators: zero at all T; semiconductors: high, falls with T; metals: intermediate, rises with T",
+          "Insulators: rises with T; semiconductors: temperature-independent; metals: rises sharply with T",
+          "Insulators: very low; semiconductors: falls with T; metals: high and strictly temperature-independent"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "What is the band-theory distinction between metals and non-metals?",
+        options: [
+          "Metals have a partially filled band; non-metals have a filled valence and empty conduction band",
+          "Metals have only core bands occupied; non-metals have partially filled valence and conduction bands",
+          "Metals always possess a ~1 eV band gap; non-metals have overlapping s and p bands",
+          "Metals have zero density of states at E<sub>F</sub>; non-metals have maximum DOS inside the gap"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Which real solids exemplify an insulator, a semi-metal, a metal, and a semiconductor respectively?",
+        options: [
+          "Diamond, graphite/graphene, nickel, silicon",
+          "Silicon (insulator), diamond (semi-metal), graphite (metal), and nickel (semiconductor)",
+          "Diamond (semi-metal), silicon (metal), nickel (insulator), and graphite (semiconductor)",
+          "Graphite (insulator), nickel (semi-metal), diamond (semiconductor), and silicon (metal)"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Why does a completely filled band carry no net electrical current?",
+        options: [
+          "+k and -k momenta cancel, with no nearby empty states to move into",
+          "Electrons in a filled band have zero velocity and stay bound to their nuclei",
+          "A filled band lies below the vacuum level and cannot experience an electric field",
+          "The Pauli principle blocks all electron motion unless the band is completely empty"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "How does the Fermi-Dirac distribution f(E) = 1/[1 + exp((E - E<sub>F</sub>)/k<sub>B</sub>T)] behave at 0 K vs T &gt; 0 K?",
+        options: [
+          "Sharp step at 0 K; smeared over ~4k<sub>B</sub>T (~0.1 eV at 300 K) above 0 K",
+          "Smooth exponential decay at 0 K; sharpens into a vertical step at E<sub>F</sub> as T rises",
+          "Equals 0.5 everywhere below E<sub>F</sub> and rises to 1.0 above E<sub>F</sub> at all temperatures",
+          "Excites every electron across the entire band above E<sub>F</sub> as soon as T &gt; 0 K"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Which electrons in a metal are affected by temperature?",
+        options: [
+          "Only those near E<sub>F</sub>, so thermal/magnetic properties depend on D<sub>s</sub>(E<sub>F</sub>)",
+          "Every valence and core electron equally, making heat capacity independent of D<sub>s</sub>(E<sub>F</sub>)",
+          "Only electrons at the very bottom of the valence band where momentum is zero",
+          "Only unpaired inner-shell d electrons, because s-band electrons ignore thermal excitation"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "What does optical absorption tell you about a non-metal's band gap E<sub>g</sub>?",
+        options: [
+          "Absorption begins above E<sub>g</sub>; materials with E<sub>g</sub> &lt; 3 eV absorb visible light (coloured)",
+          "Non-metals absorb only photons below E<sub>g</sub> and look colourless whenever E<sub>g</sub> &lt; 3 eV",
+          "Optical absorption probes core levels only and provides no measure of E<sub>g</sub>",
+          "Solids with E<sub>g</sub> &gt; 5 eV absorb across the entire visible spectrum and appear black"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Why do metals exhibit high optical reflectivity and lustre?",
+        options: [
+          "No band gap, so free electrons interact with light at all energies",
+          "Their large band gap (&gt; 6 eV) blocks all visible photons from entering the surface",
+          "Core-level ionisations re-emit white light whenever metals are illuminated",
+          "Thermal phonons reflect visible wavelengths independently of electronic band structure"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "How does the conductivity of an intrinsic semiconductor depend on temperature?",
+        options: [
+          "n ∝ exp(-E<sub>g</sub> / 2k<sub>B</sub>T), rising with T with activation energy E<sub>g</sub> / 2",
+          "n ∝ exp(-E<sub>g</sub> / k<sub>B</sub>T), falling with T as phonon scattering dominates",
+          "Increases linearly as T, matching the electronic heat capacity of a metal",
+          "Remains constant with T until the crystal melts and the band gap closes"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Why is the thermal activation energy of an intrinsic semiconductor E<sub>g</sub> / 2 rather than E<sub>g</sub>?",
+        options: [
+          "E<sub>F</sub> sits midway in the gap, ~E<sub>g</sub> / 2 below the conduction band",
+          "Zero-point lattice vibrations supply exactly half of E<sub>g</sub> even at 0 K",
+          "Electrons cross the gap in spin-paired units, halving the energy per carrier",
+          "Valence-band holes carry charge +2e, dividing the apparent gap in half"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "How does the number of holes compare with the number of conduction electrons in an intrinsic semiconductor?",
+        options: [
+          "Equal at any temperature",
+          "Holes always outnumber electrons by a factor of two",
+          "Electrons vastly outnumber holes once T exceeds 300 K",
+          "Holes exist only in doped semiconductors, not in intrinsic ones"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Why do s<sup>2</sup> elements like Mg and Ca behave as metals?",
+        options: [
+          "Broad s and p bands overlap into a partially filled 8-electron band",
+          "A Peierls distortion promotes their s<sup>2</sup> electrons into higher empty d bands",
+          "Each atom donates one s electron to interstitial voids, leaving the s band half-filled",
+          "Their ~0.5 eV band gap makes them intrinsic semiconductors at room temperature"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "How is electronic heat capacity related to D<sub>s</sub>(E<sub>F</sub>), and why is it measured at low T?",
+        options: [
+          "C<sub>v</sub>(el) = (π<sup>2</sup>/3)k<sub>B</sub><sup>2</sup> T D<sub>s</sub>(E<sub>F</sub>); low T avoids dominant T<sup>3</sup> phonon heat capacity",
+          "C<sub>v</sub>(el) = (π<sup>2</sup>/3)k<sub>B</sub><sup>2</sup> T<sup>3</sup> D<sub>s</sub>(E<sub>F</sub>); measured at high T after phonons saturate",
+          "C<sub>v</sub>(el) is inversely proportional to D<sub>s</sub>(E<sub>F</sub>) and is measurable only above 1000 K",
+          "C<sub>v</sub>(el) = (3/2)R independent of D<sub>s</sub>(E<sub>F</sub>), matching classical equipartition at all T"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "How does Pauli paramagnetism in a metal depend on D<sub>s</sub>(E<sub>F</sub>)?",
+        options: [
+          "χ = 2μ<sub>B</sub><sup>2</sup> D<sub>s</sub>(E<sub>F</sub>), from magnetic shift between spin-up and spin-down bands",
+          "χ ∝ 1 / [T D<sub>s</sub>(E<sub>F</sub>)], following Curie's law for localised atomic spins",
+          "χ is independent of D<sub>s</sub>(E<sub>F</sub>) and depends only on the total number of core electrons",
+          "χ = -2μ<sub>B</sub><sup>2</sup> D<sub>s</sub>(E<sub>F</sub>), producing strong diamagnetism whenever D<sub>s</sub>(E<sub>F</sub>) is large"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Why does the electrical resistance of a pure metal increase with temperature?",
+        options: [
+          "Larger lattice vibrations (phonons) scatter electrons more strongly (ρ ∝ T)",
+          "Higher T empties the conduction band across an insulating gap",
+          "Higher T shifts E<sub>F</sub> below the bottom of the valence band",
+          "Higher T reduces the density of states D<sub>s</sub>(E<sub>F</sub>) to zero"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Why does an impure metal or alloy retain residual resistivity at 0 K?",
+        options: [
+          "Impurities strain the lattice and scatter electrons independently of T",
+          "Impurities freeze out conduction-band carriers at absolute zero",
+          "Alloys develop wide insulating band gaps below 10 K",
+          "Impurities keep phonon amplitudes permanently high even at 0 K"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "Which four orbital interactions occur when a molecule chemisorbs on a metal surface?",
+        options: [
+          "HOMO→band, band→LUMO, HOMO+filled band (if antibonding empties), LUMO+empty band (if bonding fills)",
+          "Core 1s→band, band→core 2s, HOMO+HOMO repulsion only, and pure electrostatic image attraction",
+          "Only HOMO→empty band and band→LUMO; filled-HOMO and empty-LUMO overlaps cannot ever be bonding",
+          "Complete ionisation of all valence electrons into the metal band followed by physisorption"
+        ]
+      },
+      {
+        topic: "Qualitative Band Theory & Solids",
+        q: "What is the typical chemical consequence for a molecule chemisorbed on a metal surface?",
+        options: [
+          "Internal bonds weaken, activating the adsorbed molecule",
+          "All internal covalent bonds strictly strengthen, rendering the molecule inert",
+          "Internal bond orders remain completely unchanged while only translational entropy drops",
+          "The molecule loses all electrons and desorbs immediately as a closed-shell cation"
+        ]
+      }
+    ];
+
+    let session = [];
+    let currentIndex = 0;
+    let score = 0;
+    let instantFeedback = true;
+    let reviewFilter = "missed";
+    let autoAdvanceTimer = null;
+    let resetConfirmTimer = null;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    const startSubtitleEl = document.getElementById("start-subtitle");
+    const bankCountEl = document.getElementById("bank-count");
+    const quizCountEl = document.getElementById("quiz-count");
+    const topicCountEl = document.getElementById("topic-count");
+    const instantToggle = document.getElementById("instant-feedback");
+    const startBtn = document.getElementById("start-btn");
+
+    const progressText = document.getElementById("progress-text");
+    const liveScoreEl = document.getElementById("live-score");
+    const progressFill = document.getElementById("progress-fill");
+    const questionTopicEl = document.getElementById("question-topic");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBanner = document.getElementById("feedback-banner");
+    const nextBtn = document.getElementById("next-btn");
+    const quitBtn = document.getElementById("quit-btn");
+
+    const finalScoreEl = document.getElementById("final-score");
+    const finalPercentEl = document.getElementById("final-percent");
+    const topicBreakdownEl = document.getElementById("topic-breakdown");
+    const reviewListEl = document.getElementById("review-list");
+    const tabMissed = document.getElementById("tab-missed");
+    const tabAll = document.getElementById("tab-all");
+    const restartBtn = document.getElementById("restart-btn");
+    const homeBtn = document.getElementById("home-btn");
+
+    const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+    function clearAutoAdvance() {
+      if (autoAdvanceTimer !== null) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
+
+    function clearResetConfirm() {
+      if (resetConfirmTimer !== null) {
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = null;
+      }
+      quitBtn.classList.remove("confirming");
+      quitBtn.textContent = "Reset";
+    }
+
+    function initStartStats() {
+      const totalInBank = QUESTION_BANK.length;
+      const activeLength = Math.min(QUIZ_LENGTH, totalInBank);
+      const uniqueTopics = new Set(QUESTION_BANK.map((item) => item.topic || "General"));
+      startSubtitleEl.textContent = `Each quiz selects ${activeLength} random multiple-choice questions from the ${totalInBank}-question bank and reshuffles both question and option order every time you restart.`;
+      bankCountEl.textContent = totalInBank;
+      quizCountEl.textContent = activeLength;
+      topicCountEl.textContent = uniqueTopics.size;
+      startBtn.textContent = `Start ${activeLength}-Question Quiz`;
+      restartBtn.textContent = `Start New Quiz (${activeLength} Fresh Random Questions)`;
+      tabAll.textContent = `All ${activeLength} Questions`;
+    }
+
+    function shuffle(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildFreshSession() {
+      const count = Math.min(QUIZ_LENGTH, QUESTION_BANK.length);
+      const selectedQuestions = shuffle(QUESTION_BANK).slice(0, count);
+
+      return selectedQuestions.map((item) => {
+        const correctIdx = typeof item.answer === "number" ? item.answer : 0;
+        const taggedOptions = item.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === correctIdx
+        }));
+        const shuffledOptions = shuffle(taggedOptions);
+        return {
+          topic: item.topic || "General",
+          q: item.q,
+          options: shuffledOptions,
+          correctIndex: shuffledOptions.findIndex((opt) => opt.isCorrect),
+          selectedIndex: null
+        };
+      });
+    }
+
+    function startQuiz() {
+      clearAutoAdvance();
+      clearResetConfirm();
+      instantFeedback = instantToggle.checked;
+      session = buildFreshSession();
+      currentIndex = 0;
+      score = 0;
+
+      startScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      clearAutoAdvance();
+      const total = session.length;
+      const current = session[currentIndex];
+
+      progressText.textContent = `Question ${currentIndex + 1} of ${total}`;
+      liveScoreEl.textContent = instantFeedback ? `Score: ${score}` : "Exam Mode";
+      progressFill.style.width = `${(currentIndex / total) * 100}%`;
+
+      questionTopicEl.textContent = current.topic;
+      questionTextEl.innerHTML = current.q;
+
+      feedbackBanner.className = "feedback-banner hidden";
+      feedbackBanner.innerHTML = "";
+
+      optionsListEl.innerHTML = "";
+      current.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.index = idx;
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = LETTERS[idx] || String(idx + 1);
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.innerHTML = opt.text;
+
+        btn.appendChild(letter);
+        btn.appendChild(text);
+        btn.addEventListener("click", () => handleSelect(idx));
+        optionsListEl.appendChild(btn);
+      });
+
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === total - 1 ? "Finish & View Results" : "Next Question";
+    }
+
+    function handleSelect(chosenIndex) {
+      const current = session[currentIndex];
+      const buttons = optionsListEl.querySelectorAll(".option-btn");
+
+      if (instantFeedback) {
+        if (current.selectedIndex !== null) return;
+        current.selectedIndex = chosenIndex;
+
+        const isCorrect = chosenIndex === current.correctIndex;
+        if (isCorrect) score += 1;
+        liveScoreEl.textContent = `Score: ${score}`;
+
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === current.correctIndex) {
+            btn.classList.add("correct");
+          } else if (idx === chosenIndex && !isCorrect) {
+            btn.classList.add("wrong");
+          }
+        });
+
+        feedbackBanner.classList.remove("hidden");
+        nextBtn.disabled = false;
+
+        if (isCorrect) {
+          feedbackBanner.className = "feedback-banner correct";
+          feedbackBanner.textContent = "✓ Correct!";
+          autoAdvanceTimer = setTimeout(() => {
+            autoAdvanceTimer = null;
+            handleNext();
+          }, 1500);
+        } else {
+          feedbackBanner.className = "feedback-banner wrong";
+          feedbackBanner.innerHTML = `✗ Incorrect — Correct answer: ${LETTERS[current.correctIndex]}. ${current.options[current.correctIndex].text}`;
+        }
+      } else {
+        current.selectedIndex = chosenIndex;
+        buttons.forEach((btn, idx) => {
+          btn.classList.toggle("selected", idx === chosenIndex);
+        });
+        nextBtn.disabled = false;
+      }
+    }
+
+    function handleNext() {
+      clearAutoAdvance();
+      if (!session[currentIndex] || session[currentIndex].selectedIndex === null) return;
+
+      if (currentIndex < session.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearAutoAdvance();
+      clearResetConfirm();
+      const total = session.length;
+      score = session.reduce((acc, item) => acc + (item.selectedIndex === item.correctIndex ? 1 : 0), 0);
+      const pct = Math.round((score / total) * 100);
+
+      progressFill.style.width = "100%";
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      finalScoreEl.textContent = `${score} / ${total}`;
+      finalPercentEl.textContent = `${pct}% correct — starting a new quiz will draw ${total} fresh random questions from the bank.`;
+
+      renderTopicBreakdown();
+
+      const missedCount = total - score;
+      tabMissed.textContent = `Missed Only (${missedCount})`;
+      reviewFilter = missedCount > 0 ? "missed" : "all";
+      updateReviewTabs();
+      renderReviewList();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTopicBreakdown() {
+      const map = new Map();
+      session.forEach((item) => {
+        if (!map.has(item.topic)) {
+          map.set(item.topic, { correct: 0, total: 0 });
+        }
+        const entry = map.get(item.topic);
+        entry.total += 1;
+        if (item.selectedIndex === item.correctIndex) entry.correct += 1;
+      });
+
+      topicBreakdownEl.innerHTML = "";
+      Array.from(map.entries())
+        .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
+        .forEach(([topic, stats]) => {
+          const row = document.createElement("div");
+          row.className = "topic-row";
+
+          const name = document.createElement("span");
+          name.textContent = topic;
+
+          const ratio = document.createElement("strong");
+          ratio.textContent = `${stats.correct}/${stats.total}`;
+
+          row.appendChild(name);
+          row.appendChild(ratio);
+          topicBreakdownEl.appendChild(row);
+        });
+    }
+
+    function updateReviewTabs() {
+      tabMissed.classList.toggle("active", reviewFilter === "missed");
+      tabAll.classList.toggle("active", reviewFilter === "all");
+    }
+
+    function renderReviewList() {
+      reviewListEl.innerHTML = "";
+      const items = session
+        .map((item, idx) => ({ ...item, number: idx + 1 }))
+        .filter((item) => reviewFilter === "all" || item.selectedIndex !== item.correctIndex);
+
+      if (items.length === 0) {
+        const msg = document.createElement("p");
+        msg.className = "subtitle";
+        msg.style.textAlign = "center";
+        msg.textContent = "No missed questions — full marks!";
+        reviewListEl.appendChild(msg);
+        return;
+      }
+
+      items.forEach((item) => {
+        const isCorrect = item.selectedIndex === item.correctIndex;
+        const card = document.createElement("div");
+        card.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+        const q = document.createElement("p");
+        q.className = "review-q";
+        q.innerHTML = `Q${item.number} (${item.topic}): ${item.q}`;
+        card.appendChild(q);
+
+        if (!isCorrect) {
+          const yourAns = document.createElement("p");
+          yourAns.className = "review-ans bad";
+          const picked = item.selectedIndex !== null ? item.options[item.selectedIndex].text : "No answer";
+          yourAns.innerHTML = `Your answer: ${picked}`;
+          card.appendChild(yourAns);
+        }
+
+        const rightAns = document.createElement("p");
+        rightAns.className = "review-ans good";
+        rightAns.innerHTML = `Correct answer: ${item.options[item.correctIndex].text}`;
+        card.appendChild(rightAns);
+
+        reviewListEl.appendChild(card);
+      });
+    }
+
+    function resetToHome() {
+      clearAutoAdvance();
+      clearResetConfirm();
+      session = [];
+      currentIndex = 0;
+      score = 0;
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    restartBtn.addEventListener("click", startQuiz);
+    homeBtn.addEventListener("click", resetToHome);
+    nextBtn.addEventListener("click", handleNext);
+
+    quitBtn.addEventListener("click", () => {
+      if (quitBtn.classList.contains("confirming")) {
+        resetToHome();
+      } else {
+        quitBtn.classList.add("confirming");
+        quitBtn.textContent = "Confirm Reset?";
+        resetConfirmTimer = setTimeout(clearResetConfirm, 3000);
+      }
+    });
+
+    tabMissed.addEventListener("click", () => {
+      reviewFilter = "missed";
+      updateReviewTabs();
+      renderReviewList();
+    });
+
+    tabAll.addEventListener("click", () => {
+      reviewFilter = "all";
+      updateReviewTabs();
+      renderReviewList();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (quizScreen.classList.contains("hidden")) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (session[currentIndex] && idx < session[currentIndex].options.length) {
+          handleSelect(idx);
+        }
+      } else if (e.key === "Enter" && !nextBtn.disabled) {
+        e.preventDefault();
+        handleNext();
+      }
+    });
+
+    initStartStats();
+  </script>
+</body>
+</html>
